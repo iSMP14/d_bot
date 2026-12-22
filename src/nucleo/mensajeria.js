@@ -1,0 +1,47 @@
+import { EmbedBuilder, PermissionFlagsBits as P } from 'discord.js';
+
+export const COLOR = 0x5865f2;
+export const LIMITE_TEXTO = 2000;
+
+/** Permisos que faltan para escribir en un canal (o hilo). */
+export function permisosFaltantes(canal, quien, { embed = false } = {}) {
+  const requeridos = [
+    [P.ViewChannel, 'Ver canal'],
+    canal.isThread?.()
+      ? [P.SendMessagesInThreads, 'Enviar mensajes en hilos']
+      : [P.SendMessages, 'Enviar mensajes'],
+    ...(embed ? [[P.EmbedLinks, 'Insertar enlaces']] : []),
+  ];
+  const permisos = canal.permissionsFor(quien);
+  return requeridos.filter(([bit]) => !permisos?.has(bit)).map(([, nombre]) => nombre);
+}
+
+/**
+ * Punto único para que cualquier módulo envíe mensajes a un canal.
+ * Por defecto solo se avisa a usuarios mencionados: @everyone y roles requieren `mencionesMasivas`.
+ */
+export async function enviarACanal(canal, { texto, titulo, embed = false, mencionesMasivas = false }) {
+  const allowedMentions = { parse: mencionesMasivas ? ['users', 'roles', 'everyone'] : ['users'] };
+  if (!embed) return canal.send({ content: texto, allowedMentions });
+  const tarjeta = new EmbedBuilder().setColor(COLOR).setDescription(texto);
+  if (titulo) tarjeta.setTitle(titulo);
+  return canal.send({ embeds: [tarjeta], allowedMentions });
+}
+
+/** Deja constancia en el canal de registros, si está configurado. Nunca lanza. */
+export function crearBitacora({ client, guildId, ajustes, log }) {
+  return async function bitacora(titulo, texto) {
+    const id = ajustes.canal('registros');
+    if (!id) return;
+    try {
+      const guild = client.guilds.cache.get(guildId);
+      const canal = await guild?.channels.fetch(id);
+      if (!canal) return;
+      const tarjeta = new EmbedBuilder()
+        .setColor(COLOR).setTitle(titulo).setDescription(texto.slice(0, 4000)).setTimestamp();
+      await canal.send({ embeds: [tarjeta], allowedMentions: { parse: [] } });
+    } catch (error) {
+      log.warn({ err: error }, 'No se pudo escribir en el canal de registros');
+    }
+  };
+}

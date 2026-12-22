@@ -1,0 +1,21 @@
+{
+  "name": "d_bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bot de Discord modular para un servidor específico",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "pino": "^10.4.0",
+    "pino-pretty": "^13.2.0"
+  }
+}

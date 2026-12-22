@@ -1,0 +1,15 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN:?Falta DISCORD_TOKEN}
+      GUILD_ID: ${GUILD_ID:?Falta GUILD_ID}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      TZ: America/Santiago
+    volumes:
+      - datos:/app/data
+
+volumes:
+  datos:
