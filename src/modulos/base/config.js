@@ -85,11 +85,10 @@ export default {
 
   async ejecutar(i, ctx) {
     const { registro, ajustes } = ctx;
-    const responder = (content) => i.reply({
-      content, flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] },
-    });
+    await i.deferReply({ flags: MessageFlags.Ephemeral });
+    const responder = (content) => i.editReply({ content, allowedMentions: { parse: [] } });
     const sub = i.options.getSubcommand();
-    if (sub === 'ver') return i.reply({ ...panel(ctx), flags: MessageFlags.Ephemeral });
+    if (sub === 'ver') return i.editReply(panel(ctx));
 
     const esCanal = sub === 'canal';
     const clave = i.options.getString('funcion', true);

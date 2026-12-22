@@ -2,6 +2,8 @@ import { randomBytes } from 'node:crypto';
 import { MessageFlags } from 'discord.js';
 import { tieneNivel } from './permisos.js';
 
+const LENTO_MS = 2000;
+
 const privado = (content) => ({ content, flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
 
 async function responder(i, content) {
@@ -43,7 +45,7 @@ export function crearDespachador(ctx) {
     return null;
   }
 
-  return async function despachar(i) {
+  async function atender(i) {
     if (i.guildId !== guildId) {
       if (i.isRepliable()) await i.reply(privado('Este bot solo funciona en su servidor.')).catch(() => {});
       return;
@@ -74,6 +76,17 @@ export function crearDespachador(ctx) {
         await responder(i, `Algo falló. Avísale al staff con el código \`${codigo}\`.`).catch(() => {});
       }
       await ctx.bitacora(`Error ${codigo}`, `**${nombre}** usado por <@${i.user?.id}>\n\`${error.message}\``);
+    }
+  }
+
+  // Discord descarta la respuesta si pasan más de 3 s. Esto separa la demora de llegada de la propia.
+  return async function despachar(i) {
+    const inicio = Date.now();
+    const llegada = inicio - i.createdTimestamp;
+    await atender(i);
+    const proceso = Date.now() - inicio;
+    if (llegada + proceso > LENTO_MS) {
+      log.warn({ nombre: i.commandName ?? i.customId, llegada, proceso }, 'Interacción lenta');
     }
   };
 }

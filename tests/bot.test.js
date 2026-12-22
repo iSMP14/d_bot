@@ -211,3 +211,14 @@ test('autocompletar y /ayuda responden', async () => {
   assert.match(texto, /\/ping/);
   assert.doesNotMatch(texto, /\/enviar/);
 });
+
+test('avisa en el log cuando una interacción llega tarde', async () => {
+  const { ctx } = preparar();
+  const avisos = [];
+  const despachar = crearDespachador({ ...ctx, log: { ...silencio, warn: (d) => avisos.push(d) } });
+  await despachar(interaccion('comando', { commandName: 'ping', createdTimestamp: Date.now() }));
+  assert.equal(avisos.length, 0);
+  await despachar(interaccion('comando', { commandName: 'ping', createdTimestamp: Date.now() - 5000 }));
+  assert.equal(avisos[0].nombre, 'ping');
+  assert.ok(avisos[0].llegada >= 5000);
+});
