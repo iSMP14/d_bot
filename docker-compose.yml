@@ -3,6 +3,8 @@ services:
     build: .
     restart: unless-stopped
     init: true
+    # Solo necesita salida a internet: usa la red que Docker ya trae y no crea otra.
+    network_mode: bridge
     environment:
       DISCORD_TOKEN: ${DISCORD_TOKEN:?Falta DISCORD_TOKEN}
       GUILD_ID: ${GUILD_ID:?Falta GUILD_ID}

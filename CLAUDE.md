@@ -31,5 +31,6 @@ export default {
 - Un intent privilegiado nuevo hay que activarlo en el Developer Portal antes de desplegar, o el bot no parte. Documentarlo en el README.
 - Si un módulo necesita más permisos, sumarlos a `PERMISOS_INVITACION`.
 - Al terminar una función, marcarla en `FUNCIONES.md`.
+- El compose usa `network_mode: bridge` porque el servidor agotó los rangos de IP para redes nuevas; no agregar redes propias.
 - Nunca subir `.env` ni tokens.
 - Commits sin líneas de atribución a Claude.
