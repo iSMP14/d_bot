@@ -57,6 +57,27 @@ const MIGRACIONES = [
      id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, creador TEXT NOT NULL, estado TEXT NOT NULL, datos TEXT NOT NULL
    ) STRICT;
    CREATE TABLE voces (canal TEXT PRIMARY KEY, dueno TEXT NOT NULL) STRICT;`,
+  `CREATE TABLE niveles (
+     usuario TEXT PRIMARY KEY, xp INTEGER NOT NULL DEFAULT 0, ultimo INTEGER NOT NULL DEFAULT 0
+   ) STRICT;
+   CREATE INDEX niveles_xp ON niveles (xp DESC);
+   CREATE TABLE nivel_roles (nivel INTEGER PRIMARY KEY, rol TEXT NOT NULL) STRICT;
+   CREATE TABLE monederos (
+     usuario TEXT PRIMARY KEY, saldo INTEGER NOT NULL DEFAULT 0 CHECK (saldo >= 0), diario TEXT, racha INTEGER NOT NULL DEFAULT 0
+   ) STRICT;
+   CREATE TABLE tienda (id INTEGER PRIMARY KEY, rol TEXT NOT NULL UNIQUE, precio INTEGER NOT NULL) STRICT;`,
+  `CREATE TABLE recordatorios (
+     id INTEGER PRIMARY KEY, usuario TEXT NOT NULL, canal TEXT NOT NULL, texto TEXT NOT NULL, cuando INTEGER NOT NULL
+   ) STRICT;
+   CREATE TABLE programados (
+     id INTEGER PRIMARY KEY, canal TEXT NOT NULL, autor TEXT NOT NULL, texto TEXT NOT NULL, cuando INTEGER NOT NULL
+   ) STRICT;
+   CREATE TABLE citas (
+     id INTEGER PRIMARY KEY, persona TEXT NOT NULL, texto TEXT NOT NULL, autor TEXT NOT NULL, creada INTEGER NOT NULL
+   ) STRICT;
+   CREATE TABLE cartas (
+     id INTEGER PRIMARY KEY, tipo TEXT NOT NULL, nivel TEXT NOT NULL, texto TEXT NOT NULL, autor TEXT NOT NULL
+   ) STRICT;`,
 ];
 
 export function abrirDb(dir) {

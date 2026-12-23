@@ -31,6 +31,35 @@ export function ahoraEnChile(fecha = new Date()) {
   return { anio: partes.year, mes: partes.month, dia: partes.day, hora: partes.hour };
 }
 
+/** Convierte una fecha y hora de Chile a milisegundos, con el horario de verano que corresponda. */
+export function chileAMs({ anio, mes, dia, hora, minuto }) {
+  const buscado = Date.UTC(anio, mes - 1, dia, hora, minuto);
+  let ms = buscado;
+  // Dos pasadas bastan: la segunda corrige cuando el primer intento cae al otro lado de un cambio de hora.
+  for (let n = 0; n < 2; n++) {
+    const c = ahoraEnChile(new Date(ms));
+    ms += buscado - Date.UTC(c.anio, c.mes - 1, c.dia, c.hora, new Date(ms).getUTCMinutes());
+  }
+  return ms;
+}
+
+/** "2h", "25/12 21:00" o "21:00" (hoy, o mañana si ya pasó). Devuelve milisegundos o null. */
+export function leerMomento(texto, ahora = Date.now()) {
+  const minutos = leerDuracion(texto);
+  if (minutos) return ahora + minutos * 60_000;
+  const m = /^(?:(\d{1,2})[/-](\d{1,2})\s+)?(\d{1,2}):(\d{2})$/.exec(texto.trim());
+  if (!m) return null;
+  const hoy = ahoraEnChile(new Date(ahora));
+  const [dia, mes, hora, minuto] = [m[1] ?? hoy.dia, m[2] ?? hoy.mes, m[3], m[4]].map(Number);
+  if (mes < 1 || mes > 12 || hora > 23 || minuto > 59 || dia < 1) return null;
+  const armar = (anio) => (dia <= new Date(Date.UTC(anio, mes, 0)).getUTCDate() ? chileAMs({ anio, mes, dia, hora, minuto }) : null);
+  const ms = armar(hoy.anio);
+  if (ms && ms > ahora) return ms;
+  if (m[1]) return armar(hoy.anio + 1);
+  const manana = new Date(Date.UTC(hoy.anio, hoy.mes - 1, hoy.dia + 1));
+  return chileAMs({ anio: manana.getUTCFullYear(), mes: manana.getUTCMonth() + 1, dia: manana.getUTCDate(), hora, minuto });
+}
+
 export const marca = (ms, estilo = 'R') => `<t:${Math.floor(ms / 1000)}:${estilo}>`;
 export const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 

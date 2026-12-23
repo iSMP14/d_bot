@@ -107,7 +107,7 @@ export function crearEscena() {
       async deferReply(x) { this.deferred = true; this.privada = Boolean(x?.flags); }, async deferUpdate() { this.deferred = true; },
       async editReply(x) { this.replied = true; r.push(x); if (this.privada) return { ...x, id: 'privado' }; if (this.message) return Object.assign(this.message, x); this.message = mensaje(c, x); return this.message; },
       async fetchReply() { return this.message ?? c.enviados.at(-1); },
-      async followUp(x) { r.push(x); }, async showModal(x) { this.replied = true; r.push(x.toJSON()); },
+      async followUp(x) { r.push(x); return x.flags ? x : mensaje(c, x); }, async showModal(x) { this.replied = true; r.push(x.toJSON()); },
       async update(x) { this.replied = true; if (this.message) Object.assign(this.message, x); r.push(x); },
       ...extra,
     };
