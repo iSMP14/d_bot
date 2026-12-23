@@ -11,7 +11,7 @@ Un sprint está terminado cuando:
 |---|---|---|
 | 0 | Base, mensajes y despliegue | Listo |
 | 1 | Pendientes de operación | En curso |
-| 2 | Moderación básica | Por desplegar y probar |
+| 2 | Moderación básica | Desplegado, faltan pruebas con una persona |
 | 3 | Comunidad | Pendiente |
 | 4 | Gaming y voz | Pendiente |
 | 5 | Automod y registros | Pendiente |
@@ -28,7 +28,7 @@ Un sprint está terminado cuando:
 - [x] La configuración se mantiene entre despliegues
 
 ## Sprint 1: pendientes de operación
-- [ ] Encontrar la causa de "La aplicación no respondió" (pasó dos veces el 22-12-2026). Si se repite, buscar `Interacción lenta` en los logs
+- [ ] Resolver "La aplicación no respondió". Pasó tres veces el 22-12-2026: en la medida, el aviso de Discord tardó 4,1 s en llegar al bot y el tope es 3 s. Red, DNS, disco y CPU del servidor salieron bien. Comparar `llegada` y `ping` en los logs; si sigue, evaluar recibir los comandos por HTTP (Cloudflare Tunnel) en vez de la conexión permanente
 - [ ] Probar `/enviar` a dos canales a la vez
 - [ ] Confirmar con Javier si se usa el Kuromi antiguo y, si no, sacarlo del servidor
 - [ ] Respaldo automático del volumen `datos` en Dokploy, y probar una restauración
@@ -40,11 +40,12 @@ Un sprint está terminado cuando:
 - [x] `/timeout` y `/limpiar`
 - [x] `/kick`, `/ban` y `/desbanear`, con confirmación
 - [x] Nadie puede sancionar al dueño, a sí mismo ni a un rol igual o superior
-- [ ] Desplegar y probar en `#kuromi-test`
+- [x] Desplegado. Probados `/historial`, `/limpiar`, los rechazos por jerarquía y cancelar `/kick`
+- [ ] Probar con una persona que esté de acuerdo: `/advertir`, `/timeout`, `/kick`, `/ban`, `/desbanear` y `/anular`
 
-**Hay que hacer en Discord:**
-- Permisos para Kuromi Bot: expulsar miembros, banear miembros, aislar temporalmente a miembros y gestionar mensajes
-- Subir el rol Kuromi Bot por sobre los roles que va a moderar
+**Hecho en Discord:** permisos de moderación activos y rol Kuromi Bot justo debajo de Admin't.
+
+**Ojo:** Discord tiene sus propios `/kick`, `/ban` y `/timeout` ("Integrado"), que actúan sin confirmar y no quedan en el historial. Elegir siempre los de Kuromi Bot.
 
 **Decisión:** `/kick` y `/ban` quedan solo para administración. Para cambiarlo, basta con editar su `nivel` en `expulsiones.js`.
 

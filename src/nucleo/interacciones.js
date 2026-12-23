@@ -85,8 +85,9 @@ export function crearDespachador(ctx) {
     const llegada = inicio - i.createdTimestamp;
     await atender(i);
     const proceso = Date.now() - inicio;
-    if (llegada + proceso > LENTO_MS) {
-      log.warn({ nombre: i.commandName ?? i.customId, llegada, proceso }, 'Interacción lenta');
-    }
+    // `ping` es la última medición de la conexión por la que Discord avisa: ayuda a ubicar la demora.
+    const tiempos = { nombre: i.commandName ?? i.customId.split(':', 2).join(':'), llegada, proceso, ping: i.client?.ws?.ping };
+    if (llegada + proceso > LENTO_MS) log.warn(tiempos, 'Interacción lenta');
+    else log.info(tiempos, 'Interacción');
   };
 }
