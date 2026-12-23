@@ -16,8 +16,8 @@ test('siempre hay un lugar correcto entre los que se ofrecen', () => {
     for (let y = 1990; y < 2025; y++) assert.ok(lugares(linea).some((o) => cabe(o, y)), `${y} en ${linea.map((c) => c.year)}`);
   }
   assert.equal(cabe(lugares([{ year: 2000 }])[0], 2001), false);
-  assert.deepEqual(lugares([{ year: 2001 }, { year: 2002 }, { year: 2003 }]).map((o) => o.texto), ['2001 o antes', 'Entre 2001 y 2003', '2003 o después']);
-  assert.deepEqual(lugares([{ year: 2000 }, { year: 2001 }, { year: 2005 }]).map((o) => o.texto), ['2000 o antes', 'Entre 2001 y 2005', '2005 o después']);
+  assert.deepEqual(lugares([{ year: 2001 }, { year: 2002 }, { year: 2003 }]).map((o) => o.texto), ['2001 o antes', 'Entre 2001 y 2002', 'Entre 2002 y 2003', '2003 o después']);
+  assert.deepEqual(lugares([{ year: 2000 }, { year: 2000 }, { year: 2005 }]).map((o) => o.texto), ['2000 o antes', 'Entre 2000 y 2005', '2005 o después']);
 });
 
 test('el mazo deja arriba las que no han salido', () => {

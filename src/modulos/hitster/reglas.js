@@ -5,24 +5,16 @@ export const META = 10;
 const FRESCAS = 60;
 
 /**
- * Lugares que se ofrecen, como rangos de años con los bordes incluidos.
- * Las cartas de años iguales o seguidos forman un grupo sin huecos; si el grupo abarca 3 años o más,
- * se ofrece también su interior, o un año del medio no tendría dónde ir.
+ * Lugares que se ofrecen, como rangos de años con los bordes incluidos. Igual que en la web:
+ * hay hueco entre años distintos, aunque sean seguidos, y solo se juntan las cartas del mismo año.
  */
 export function lugares(linea) {
-  const grupos = [];
-  for (const { year } of linea) {
-    const g = grupos.at(-1);
-    if (g && year - g.hasta <= 1) g.hasta = year;
-    else grupos.push({ desde: year, hasta: year });
-  }
-  const r = [{ desde: -Infinity, hasta: grupos[0].desde, texto: `${grupos[0].desde} o antes` }];
-  const entre = (desde, hasta) => r.push({ desde, hasta, texto: `Entre ${desde} y ${hasta}` });
-  grupos.forEach((g, n) => {
-    if (g.hasta - g.desde >= 2) entre(g.desde, g.hasta);
-    if (grupos[n + 1]) entre(g.hasta, grupos[n + 1].desde);
-  });
-  return [...r, { desde: grupos.at(-1).hasta, hasta: Infinity, texto: `${grupos.at(-1).hasta} o después` }];
+  const anios = [...new Set(linea.map((c) => c.year))];
+  return [
+    { desde: -Infinity, hasta: anios[0], texto: `${anios[0]} o antes` },
+    ...anios.slice(1).map((hasta, n) => ({ desde: anios[n], hasta, texto: `Entre ${anios[n]} y ${hasta}` })),
+    { desde: anios.at(-1), hasta: Infinity, texto: `${anios.at(-1)} o después` },
+  ];
 }
 
 export const cabe = (lugar, anio) => lugar.desde <= anio && anio <= lugar.hasta;
