@@ -93,6 +93,7 @@ Un sprint está terminado cuando:
 - [x] Trivia, ahorcado, gato e impostor
 - [x] `/nsfw` (detalle abajo)
 - [x] `/hitster` en canal de voz: 2 equipos, un compañero confirma y el ganador recibe 50 monedas
+- [x] `/ranking-hitster`
 - [x] Citas del servidor
 - [x] `/programar` y `/editar`
 - [ ] Mensajes con imágenes

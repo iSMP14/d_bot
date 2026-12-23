@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { crearEscena, ids, json, tarjeta } from './escena.js';
 import hitster, { vigilar } from '../src/modulos/hitster/index.js';
 import { agregar, armarMazo, cabe, lugares } from '../src/modulos/hitster/reglas.js';
+import { almacen as ranking } from '../src/modulos/hitster/ranking.js';
 import { voz } from '../src/modulos/hitster/voz.js';
 import { almacen as monedero } from '../src/modulos/economia/monedero.js';
 
@@ -104,6 +105,14 @@ test('partida completa: confirma otra persona, no se filtra la respuesta y gana 
   assert.equal(tarjeta(tablero()).fields[0].value.split('\n').length, 11);
   assert.deepEqual(['1', '2', '3'].map((x) => monedero(e.db).saldo(x)), [50, 0, 50]);
   assert.ok(audio.salio >= 1);
+
+  // A y B proponen siempre; C solo confirma, así que suma la victoria pero no aciertos.
+  const f = ranking(e.db).mejores();
+  assert.deepEqual(f.map((x) => [x.usuario, x.partidas, x.ganadas]), [['1', 1, 1], ['3', 1, 1], ['2', 1, 0]]);
+  assert.equal(f[0].aciertos, 9);
+  assert.equal(f[1].intentos, 0);
+  assert.ok(f[2].intentos > 0 && f[2].aciertos < f[2].intentos);
+  assert.match(texto(await e.comando(b, 'ranking-hitster')), /1\.\*\* <@1> · 1 victoria de 1 partida · \d+% de aciertos/);
 });
 
 test('una partida a la vez, solo desde el canal de voz, y se vuelve a mostrar', async (t) => {
@@ -119,6 +128,7 @@ test('una partida a la vez, solo desde el canal de voz, y se vuelve a mostrar', 
   await p(g[0], 'fin');
   await e.comando(g[1], 'hitster');
   assert.equal(e.general.enviados.length, 3);
+  assert.match(texto(await e.comando(g[0], 'ranking-hitster')), /Todavía/);
 });
 
 test('si falla la voz o Hitster, avisa y se puede reintentar', async (t) => {

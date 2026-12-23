@@ -78,6 +78,10 @@ const MIGRACIONES = [
    CREATE TABLE cartas (
      id INTEGER PRIMARY KEY, tipo TEXT NOT NULL, nivel TEXT NOT NULL, texto TEXT NOT NULL, autor TEXT NOT NULL
    ) STRICT;`,
+  `CREATE TABLE hitster (
+     usuario TEXT PRIMARY KEY, partidas INTEGER NOT NULL DEFAULT 0, ganadas INTEGER NOT NULL DEFAULT 0,
+     aciertos INTEGER NOT NULL DEFAULT 0, intentos INTEGER NOT NULL DEFAULT 0
+   ) STRICT;`,
 ];
 
 export function abrirDb(dir) {

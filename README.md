@@ -46,6 +46,7 @@ Lo que está listo y lo que falta: [FUNCIONES.md](FUNCIONES.md) y [ROADMAP.md](R
 | `/nsfw` | Verdad o reto, yo nunca nunca y quién es más probable. Tranqui, picante o +18 |
 | `/carta` | Agrega, muestra o borra cartas propias para `/nsfw` |
 | `/hitster` | Suena una canción en el canal de voz y dos equipos adivinan el año |
+| `/ranking-hitster` | Victorias y aciertos de cada persona en Hitster |
 | `/trivia` `/ahorcado` `/gato` `/impostor` | Juegos |
 | `/cita` | Guarda frases del servidor y muestra una al azar |
 | `/armar` | Busca gente para jugar, con cupos |

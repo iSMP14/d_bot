@@ -57,6 +57,7 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 - [x] Trivia, ahorcado, gato e impostor
 - [x] `/nsfw`: verdad o reto, yo nunca nunca y quién es más probable, con cartas propias y nivel +18 en canales con restricción de edad
 - [x] `/hitster` por equipos en un canal de voz, con los mazos de hitster.juakoo.xyz
+- [x] `/ranking-hitster`: victorias y aciertos
 - [x] Citas del servidor
 - [ ] Adivina la canción, memes y roast con estadísticas
 

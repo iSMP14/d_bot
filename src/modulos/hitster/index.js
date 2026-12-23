@@ -11,6 +11,7 @@ import * as catalogo from './catalogo.js';
 import {
   agregar, armarMazo, cabe, lugares, META,
 } from './reglas.js';
+import { almacen as ranking, comando as comandoRanking } from './ranking.js';
 import { voz } from './voz.js';
 
 const PREMIO = 50;
@@ -164,7 +165,7 @@ const comando = {
 
     const p = partidas.crear({
       creador: i.user.id, voz: canal.id, canal: i.channelId, fase: 'preparando', numero: 0, turno: 0,
-      equipos: [new Set([i.user.id]), new Set()], editar: (x) => i.editReply(x),
+      equipos: [new Set([i.user.id]), new Set()], puntos: new Map(), editar: (x) => i.editReply(x),
     });
     actual = p;
     try {
@@ -276,8 +277,13 @@ const componentes = {
     const linea = p.lineas[p.turno];
     const lugar = lugares(linea)[p.propuesta.pos];
     p.resultado = { bien: cabe(lugar, p.carta.year), texto: lugar.texto };
+    const puntos = p.puntos.get(p.propuesta.quien) ?? { aciertos: 0, intentos: 0 };
+    p.puntos.set(p.propuesta.quien, { aciertos: puntos.aciertos + Number(p.resultado.bien), intentos: puntos.intentos + 1 });
     if (p.resultado.bien) agregar(linea, p.carta);
-    if (linea.length >= META) cerrar(p, `Era ${cancion(p.carta)}.\n🏆 **Ganó el ${nombre(p.turno)}.**${premiar(p, p.turno, ctx)}`);
+    if (linea.length >= META) {
+      unico(ctx.db, ranking).guardar(p, p.turno);
+      cerrar(p, `Era ${cancion(p.carta)}.\n🏆 **Ganó el ${nombre(p.turno)}.**${premiar(p, p.turno, ctx)}`);
+    }
     return actualizar(i, vista(p));
   }),
   repetir: jugando(async (i, p) => {
@@ -296,6 +302,7 @@ const componentes = {
       poner(p, carta);
     } else {
       const [a, b] = p.lineas.map((l) => l.length);
+      unico(ctx.db, ranking).guardar(p, a === b ? null : Number(b > a));
       cerrar(p, `Se acabaron las canciones. ${a === b ? 'Empate.' : `Ganó el ${nombre(a > b ? 0 : 1)}.`}`);
     }
     return i.editReply(vista(p));
@@ -322,7 +329,7 @@ export default {
   nombre: 'Hitster',
   descripcion: 'Adivinar el año de las canciones, por equipos y con música en el canal de voz',
   intents: [GatewayIntentBits.GuildVoiceStates],
-  comandos: [comando],
+  comandos: [comando, comandoRanking],
   componentes,
   tareas: [{ nombre: 'canal de Hitster', cada: 30_000, ejecutar: vigilar }],
   cerrar: () => actual && cerrar(actual, 'El bot se reinició.'),
