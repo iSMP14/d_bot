@@ -81,11 +81,11 @@ Un sprint está terminado cuando:
 - [x] `/apostar` y `/duelo`
 
 ## Sprint 7: LoL, Minecraft y streaming
-- [x] `/minecraft`, estado del servidor
+- [x] `/minecraft`, estado de uno o varios servidores
 - [ ] Rango, últimas partidas, ranking y avisos de LoL
 - [ ] Avisos de stream en Kick y Twitch, y de videos nuevos
 
-**Hace falta:** acceso a la API de Riot (revisar si se puede usar streamrank), credenciales de Twitch y Kick, y completar `MINECRAFT_HOST` en Dokploy.
+**Hace falta:** acceso a la API de Riot (revisar si se puede usar streamrank) y credenciales de Twitch y Kick.
 
 ## Sprint 8: utilidades y diversión
 - [x] `/recordar`

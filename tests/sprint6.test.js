@@ -8,7 +8,7 @@ import { almacen as monedero } from '../src/modulos/economia/monedero.js';
 import { enviarRecordatorios } from '../src/modulos/utilidades/recordatorios.js';
 import { enviarProgramados } from '../src/modulos/utilidades/programados.js';
 import { cielo } from '../src/modulos/utilidades/consultas.js';
-import { consultar } from '../src/modulos/utilidades/minecraft.js';
+import { consultar, leerServidores } from '../src/modulos/utilidades/minecraft.js';
 import { chileAMs, leerMomento } from '../src/nucleo/util.js';
 
 const texto = (r) => r[0].content ?? tarjeta(r[0]).description;
@@ -179,6 +179,18 @@ test('Minecraft: lee la respuesta aunque llegue en pedazos y no se queda pegado'
   await new Promise((r) => { s.listen(0, '127.0.0.1', r); });
   const { port } = s.address();
   assert.equal((await consultar('127.0.0.1', port)).players.sample[0].name, 'Juaco');
+
+  assert.deepEqual(leerServidores(' Create = a.cl:1 , b.cl ,, =c.cl'), [
+    { nombre: 'Create', lugar: 'a.cl:1' }, { nombre: 'b.cl', lugar: 'b.cl' }, { nombre: 'c.cl', lugar: 'c.cl' }]);
+  assert.deepEqual(leerServidores(''), []);
+  const e = crearEscena();
+  const libre = createServer(); await new Promise((r) => { libre.listen(0, '127.0.0.1', r); });
+  const { port: cerrado } = libre.address(); await new Promise((r) => { libre.close(r); });
+  process.env.MINECRAFT_HOST = `Vivo=127.0.0.1:${port}, Muerto=127.0.0.1:${cerrado}`;
+  const [vivo, muerto] = tarjeta((await e.comando(e.miembro('1'), 'minecraft'))[0]).fields;
+  assert.match(vivo.name + vivo.value, /🟢 Vivo.*1 de 20.*Juaco/s);
+  assert.match(muerto.name + muerto.value, /🔴 Muerto.*no responde/s);
+  delete process.env.MINECRAFT_HOST;
   modo = 'mudo'; await assert.rejects(consultar('127.0.0.1', port, 100), /Sin respuesta/);
   modo = 'basura'; await assert.rejects(consultar('127.0.0.1', port, 500));
   s.close();

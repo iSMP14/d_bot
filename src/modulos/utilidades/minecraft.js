@@ -63,27 +63,41 @@ async function direccion(texto) {
   return srv ? [srv.name, srv.port] : [host, 25565];
 }
 
+/** "Survival=mc.ejemplo.cl, Create=mc.ejemplo.cl:25566". El nombre es opcional: sin él se muestra la dirección. */
+export function leerServidores(texto = '') {
+  return texto.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 10).map((x) => {
+    const n = x.indexOf('=');
+    const lugar = x.slice(n + 1).trim();
+    return { nombre: (n > 0 && x.slice(0, n).trim()) || lugar, lugar };
+  });
+}
+
+const limpio = (x) => escapeMarkdown(String(x).replace(/§./g, ''));
+
+async function resumen({ nombre, lugar }, ctx) {
+  try {
+    const e = await consultar(...await direccion(lugar));
+    const gente = (e.players?.sample ?? []).map((p) => limpio(p.name)).filter(Boolean);
+    return { name: `🟢 ${nombre}`.slice(0, 256), value: [
+      `**En línea:** ${e.players?.online ?? 0} de ${e.players?.max ?? '?'}`,
+      `**Versión:** ${limpio(e.version?.name ?? 'sin dato').slice(0, 100)}`,
+      ...(gente.length ? [`**Jugando:** ${gente.join(', ')}`] : []),
+    ].join('\n').slice(0, 1024) };
+  } catch (err) {
+    ctx.log.info({ err: err.message, servidor: nombre }, 'Minecraft no respondió');
+    return { name: `🔴 ${nombre}`.slice(0, 256), value: 'Apagado o no responde.' };
+  }
+}
+
 export default {
   nivel: 'todos',
-  datos: new SlashCommandBuilder().setName('minecraft').setDescription('Estado del servidor de Minecraft y quién está jugando'),
+  datos: new SlashCommandBuilder().setName('minecraft').setDescription('Estado de los servidores de Minecraft y quién está jugando'),
   async ejecutar(i, ctx) {
     const responder = await abrirRespuesta(i, { publica: true });
-    // La dirección va en el entorno y no en un comando, para que nadie use al bot para explorar la red de la casa.
-    const texto = process.env.MINECRAFT_HOST?.trim();
-    if (!texto) return responder('Falta configurar `MINECRAFT_HOST` en Dokploy.');
-    let e;
-    try {
-      e = await consultar(...await direccion(texto));
-    } catch (err) {
-      ctx.log.info({ err: err.message }, 'Minecraft no respondió');
-      return responder('El servidor está apagado o no responde.');
-    }
-    const gente = (e.players?.sample ?? []).map((p) => escapeMarkdown(String(p.name).replace(/§./g, ''))).filter(Boolean);
+    // Las direcciones van en el entorno y no en un comando, para que nadie use al bot para explorar la red de la casa.
+    const servidores = leerServidores(process.env.MINECRAFT_HOST);
+    if (!servidores.length) return responder('Falta configurar `MINECRAFT_HOST` en Dokploy.');
     return responder({ embeds: [new EmbedBuilder().setColor(COLOR).setTitle('Minecraft')
-      .setDescription([
-        `**En línea:** ${e.players?.online ?? 0} de ${e.players?.max ?? '?'}`,
-        `**Versión:** ${escapeMarkdown(String(e.version?.name ?? 'sin dato')).slice(0, 100)}`,
-        ...(gente.length ? [`**Jugando:** ${gente.join(', ').slice(0, 1500)}`] : []),
-      ].join('\n'))] });
+      .addFields(await Promise.all(servidores.map((s) => resumen(s, ctx))))] });
   },
 };

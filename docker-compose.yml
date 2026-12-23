@@ -9,7 +9,7 @@ services:
       DISCORD_TOKEN: ${DISCORD_TOKEN:?Falta DISCORD_TOKEN}
       GUILD_ID: ${GUILD_ID:?Falta GUILD_ID}
       LOG_LEVEL: ${LOG_LEVEL:-info}
-      MINECRAFT_HOST: ${MINECRAFT_HOST:-}
+      MINECRAFT_HOST: ${MINECRAFT_HOST:-mc.juakoo.xyz}
       HITSTER_URL: ${HITSTER_URL:-https://hitster.juakoo.xyz}
       TZ: America/Santiago
     volumes:

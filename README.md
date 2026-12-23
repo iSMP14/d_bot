@@ -118,7 +118,7 @@ La primera vez, el log muestra un link para invitarlo. Ábrelo con una cuenta qu
 |---|---|---|
 | `DISCORD_TOKEN` | Sí | Token del bot |
 | `GUILD_ID` | Sí | Servidor donde funciona |
-| `MINECRAFT_HOST` | No | Dirección para `/minecraft`, por ejemplo `mc.ejemplo.cl` |
+| `MINECRAFT_HOST` | No | Servidores para `/minecraft`, separados por comas. Ejemplo: `Survival=mc.ejemplo.cl, Create=mc.ejemplo.cl:25566` |
 | `HITSTER_URL` | No | Hitster de donde salen los mazos y los clips |
 | `LOG_LEVEL` | No | Detalle de los logs; `info` si no se define |
 | `DATA_DIR` | No | Carpeta de la base de datos; `./data` si no se define |
