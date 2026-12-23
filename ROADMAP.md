@@ -12,7 +12,7 @@ Un sprint está terminado cuando:
 | 0 | Base, mensajes y despliegue | Listo |
 | 1 | Pendientes de operación | En curso |
 | 2 | Moderación básica | Desplegado, faltan pruebas con una persona |
-| 3 | Comunidad | Pendiente |
+| 3 | Comunidad | En curso |
 | 4 | Gaming y voz | Pendiente |
 | 5 | Automod y registros | Pendiente |
 | 6 | Niveles y economía | Pendiente |
@@ -50,15 +50,18 @@ Un sprint está terminado cuando:
 **Decisión:** `/kick` y `/ban` quedan solo para administración. Para cambiarlo, basta con editar su `nivel` en `expulsiones.js`.
 
 ## Sprint 3: comunidad
-- [ ] Bienvenida con imagen y rol automático
-- [ ] Roles por botones
+- [x] Bienvenida con foto de perfil y rol automático
+- [x] Roles por botones
+- [ ] Desplegar y probar las dos anteriores
+- [ ] Tarjeta de bienvenida diseñada (revisar antes que la librería de imágenes funcione en el servidor, que no tiene AVX2)
 - [ ] Encuestas, sorteos y sugerencias
 - [ ] Tickets
 - [ ] Cumpleaños y starboard
 
 **Hay que hacer en Discord:**
-- Activar **Server Members Intent** en el Developer Portal antes de desplegar, o el bot no parte
-- Permisos: gestionar roles y gestionar canales
+- [x] Activar **Server Members Intent** en el Developer Portal
+- [x] Permiso de gestionar roles
+- [ ] Permiso de gestionar canales, para los tickets
 
 ## Sprint 4: gaming y voz
 - [ ] `/armar` para buscar gente, con cupos

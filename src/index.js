@@ -14,7 +14,7 @@ import { modulos } from './modulos/index.js';
 // Lo mínimo para los módulos actuales. Se amplía cuando un módulo nuevo lo necesite.
 const PERMISOS_INVITACION = PermissionsBitField.resolve([
   P.ViewChannel, P.SendMessages, P.SendMessagesInThreads, P.EmbedLinks, P.ReadMessageHistory, P.MentionEveryone,
-  P.KickMembers, P.BanMembers, P.ModerateMembers, P.ManageMessages,
+  P.KickMembers, P.BanMembers, P.ModerateMembers, P.ManageMessages, P.ManageRoles,
 ]);
 
 async function iniciar() {
@@ -99,6 +99,10 @@ async function iniciar() {
 process.on('unhandledRejection', (err) => log.error({ err }, 'Promesa sin manejar'));
 
 iniciar().catch((err) => {
-  log.fatal(err.code === 'TokenInvalid' ? 'Discord rechazó el token. Revisa DISCORD_TOKEN.' : err.message);
+  const ayuda = {
+    TokenInvalid: 'Discord rechazó el token. Revisa DISCORD_TOKEN.',
+    DisallowedIntents: 'Falta activar un intent en el Developer Portal > Bot > Privileged Gateway Intents. Ver README.',
+  };
+  log.fatal(ayuda[err.code] ?? (/disallowed intents/i.test(err.message) ? ayuda.DisallowedIntents : err.message));
   process.exitCode = 1;
 });

@@ -2,6 +2,7 @@ import {
   ActionRowBuilder, ChannelType, EmbedBuilder, MessageFlags, SlashCommandBuilder, StringSelectMenuBuilder,
 } from 'discord.js';
 import { COLOR, permisosFaltantes } from '../../nucleo/mensajeria.js';
+import { rolNoAsignable } from '../../nucleo/permisos.js';
 import { publicarComandos } from '../../nucleo/publicar.js';
 
 const datos = new SlashCommandBuilder()
@@ -101,6 +102,11 @@ export default {
       if (faltan.length) return responder(`Me faltan permisos en ${elegido}: ${faltan.join(', ')}.`);
     }
     if (!esCanal && elegido?.id === i.guildId) return responder('No se puede usar @everyone.');
+    // Los roles que el bot reparte solo no pueden dar poderes.
+    if (!esCanal && elegido && funcion.asignable) {
+      const no = rolNoAsignable(elegido, i.guild.members.me);
+      if (no) return responder(no);
+    }
 
     if (esCanal) ajustes.guardarCanal(clave, elegido?.id);
     else ajustes.guardarRol(clave, elegido?.id);

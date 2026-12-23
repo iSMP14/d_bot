@@ -16,9 +16,11 @@ Las funciones y su estado están en [FUNCIONES.md](FUNCIONES.md), y los pasos pa
 | `/kick` y `/ban` | Administración | Expulsa o banea, con confirmación |
 | `/desbanear` | Administración | Quita un ban |
 | `/anular` | Administración | Anula un caso del historial |
+| `/bienvenida texto` y `probar` | Administración | Cambia el saludo a quienes entran y muestra cómo se ve |
+| `/panel-roles` | Administración | Publica botones para que cada persona elija sus roles |
 | `/config ver` | Administración | Muestra la configuración y activa o desactiva módulos |
-| `/config canal` | Administración | Define el canal de registros |
-| `/config rol` | Administración | Define el rol de staff |
+| `/config canal` | Administración | Define los canales de registros y de bienvenida |
+| `/config rol` | Administración | Define el rol de staff y el rol de entrada |
 | `/ayuda` | Todos | Muestra los comandos que cada persona puede usar |
 | `/ping` | Todos | Revisa si el bot responde |
 
@@ -31,13 +33,19 @@ Administración es quien tenga el permiso "Gestionar servidor". Con `/enviar`, n
 - El bot necesita: Expulsar miembros, Banear miembros, Aislar temporalmente a miembros y Gestionar mensajes. No necesita Administrador.
 - Cada acción queda en el canal de registros y en el historial. Lo que se hace a mano en Discord no se registra.
 
+## Bienvenida y roles
+
+- La bienvenida se activa eligiendo su canal con `/config canal`. El rol de entrada es opcional.
+- El bot solo reparte roles sin permisos de moderación y que estén más abajo que el suyo. Necesita el permiso Gestionar roles.
+- Para cambiar un panel de roles, borra el mensaje y crea otro.
+
 ## Crear el bot en Discord (una vez)
 
 1. Entra a <https://discord.com/developers/applications> y crea una aplicación.
 2. En **Bot**, presiona **Reset Token** y copia el token. No lo subas al repo ni lo pegues en chats.
 3. Al partir por primera vez, el bot escribe en el log un link para invitarlo al servidor. Ábrelo con una cuenta que tenga "Gestionar servidor".
 
-Por ahora no hace falta activar ningún "Privileged Gateway Intent".
+4. En **Bot > Privileged Gateway Intents**, activa **Server Members Intent**. Sin eso el bot no parte.
 
 ## Correr en tu PC
 

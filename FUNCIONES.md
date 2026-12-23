@@ -25,8 +25,9 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 - [ ] Antirraid
 
 ## 3. Comunidad
-- [ ] Bienvenida con imagen y rol automático
-- [ ] Roles por botones
+- [x] Bienvenida con foto de perfil y rol automático
+- [x] Roles por botones
+- [ ] Tarjeta de bienvenida diseñada (imagen generada)
 - [ ] Tickets, sugerencias, encuestas y sorteos
 - [ ] Cumpleaños y starboard
 

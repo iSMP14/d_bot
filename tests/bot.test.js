@@ -103,6 +103,7 @@ test('los comandos y formularios cumplen el formato de Discord', () => {
   assert.deepEqual(nombres, [
     'config', 'ayuda', 'ping', 'enviar',
     'advertir', 'historial', 'timeout', 'limpiar', 'kick', 'ban', 'desbanear', 'anular',
+    'bienvenida', 'panel-roles',
   ]);
   assert.equal(formulario('texto', { id: GUILD, type: ChannelType.GuildText }).toJSON().components.length, 2);
   assert.equal(formulario('tarjeta', null).toJSON().components.length, 3);

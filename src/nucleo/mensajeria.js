@@ -20,12 +20,16 @@ export function permisosFaltantes(canal, quien, { embed = false } = {}) {
  * Punto único para que cualquier módulo envíe mensajes a un canal.
  * Por defecto solo se avisa a usuarios mencionados: @everyone y roles requieren `mencionesMasivas`.
  */
-export async function enviarACanal(canal, { texto, titulo, embed = false, mencionesMasivas = false }) {
+export async function enviarACanal(canal, {
+  texto, titulo, embed = false, mencionesMasivas = false, miniatura, aviso, components,
+}) {
   const allowedMentions = { parse: mencionesMasivas ? ['users', 'roles', 'everyone'] : ['users'] };
-  if (!embed) return canal.send({ content: texto, allowedMentions });
+  if (!embed) return canal.send({ content: texto, allowedMentions, components });
   const tarjeta = new EmbedBuilder().setColor(COLOR).setDescription(texto);
   if (titulo) tarjeta.setTitle(titulo);
-  return canal.send({ embeds: [tarjeta], allowedMentions });
+  if (miniatura) tarjeta.setThumbnail(miniatura);
+  // Las menciones dentro de una tarjeta no notifican: `aviso` va fuera de ella.
+  return canal.send({ content: aviso, embeds: [tarjeta], allowedMentions, components });
 }
 
 /** Deja constancia en el canal de registros, si está configurado. Nunca lanza. */
