@@ -16,7 +16,7 @@ const datos = new SlashCommandBuilder()
     .addChannelOption((o) => o
       .setName('canal')
       .setDescription('Déjalo vacío para quitarlo')
-      .addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)))
+      .addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement, ChannelType.GuildVoice)))
   .addSubcommand((s) => s
     .setName('rol')
     .setDescription('Elige el rol para una función')
@@ -98,7 +98,10 @@ export default {
 
     const elegido = esCanal ? i.options.getChannel('canal') : i.options.getRole('rol');
     if (esCanal && elegido) {
-      const faltan = permisosFaltantes(elegido, i.guild.members.me, { embed: true });
+      const esVoz = elegido.type === ChannelType.GuildVoice;
+      if (esVoz !== Boolean(funcion.voz)) return responder(`Para **${funcion.nombre}** elige un canal de ${funcion.voz ? 'voz' : 'texto'}.`);
+      const bot = i.guild.members.me;
+      const faltan = funcion.voz ? funcion.voz(elegido, bot) : permisosFaltantes(elegido, bot, { embed: true });
       if (faltan.length) return responder(`Me faltan permisos en ${elegido}: ${faltan.join(', ')}.`);
     }
     if (!esCanal && elegido?.id === i.guildId) return responder('No se puede usar @everyone.');

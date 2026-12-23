@@ -45,6 +45,18 @@ const MIGRACIONES = [
      usuario TEXT PRIMARY KEY, dia INTEGER NOT NULL, mes INTEGER NOT NULL, saludado INTEGER
    ) STRICT;
    CREATE TABLE destacados (mensaje TEXT PRIMARY KEY, creado INTEGER NOT NULL) STRICT;`,
+  `CREATE TABLE grupos (
+     id INTEGER PRIMARY KEY, canal TEXT NOT NULL, mensaje TEXT, creador TEXT NOT NULL, juego TEXT NOT NULL,
+     cupos INTEGER NOT NULL, detalle TEXT, creado INTEGER NOT NULL, cerrado INTEGER
+   ) STRICT;
+   CREATE TABLE grupo_personas (
+     grupo INTEGER NOT NULL REFERENCES grupos (id) ON DELETE CASCADE, usuario TEXT NOT NULL, orden INTEGER NOT NULL,
+     PRIMARY KEY (grupo, usuario)
+   ) STRICT, WITHOUT ROWID;
+   CREATE TABLE torneos (
+     id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, creador TEXT NOT NULL, estado TEXT NOT NULL, datos TEXT NOT NULL
+   ) STRICT;
+   CREATE TABLE voces (canal TEXT PRIMARY KEY, dueno TEXT NOT NULL) STRICT;`,
 ];
 
 export function abrirDb(dir) {
