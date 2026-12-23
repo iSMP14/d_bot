@@ -165,7 +165,7 @@ const comando = {
 
     const p = partidas.crear({
       creador: i.user.id, voz: canal.id, canal: i.channelId, fase: 'preparando', numero: 0, turno: 0,
-      equipos: [new Set([i.user.id]), new Set()], puntos: new Map(), editar: (x) => i.editReply(x),
+      equipos: [new Set([i.user.id]), new Set()], puntos: new Map(), fijos: new Map(), editar: (x) => i.editReply(x),
     });
     actual = p;
     try {
@@ -207,9 +207,12 @@ const elegirEquipo = (n) => vigente(['sala', 'juego'], (i, p) => {
   if (p.equipos[n].has(i.user.id)) p.equipos[n].delete(i.user.id);
   else {
     if (i.member.voice?.channelId !== p.voz) return avisoPrivado(i, `Entra a <#${p.voz}> para jugar.`);
+    // Con la partida andando cada quien queda en su equipo, aunque salga y vuelva a entrar.
+    if (p.fase === 'juego' && (p.fijos.get(i.user.id) ?? n) !== n) return avisoPrivado(i, `Ya jugaste por el ${nombre(1 - n)}: no puedes cambiarte hasta la próxima partida.`);
     if (p.equipos[n].size >= POR_EQUIPO) return avisoPrivado(i, 'Ese equipo está completo.');
     p.equipos[1 - n].delete(i.user.id);
     p.equipos[n].add(i.user.id);
+    if (p.fase === 'juego') p.fijos.set(i.user.id, n);
   }
   // Si se fue quien propuso, su equipo elige de nuevo.
   if (p.propuesta && !p.equipos[p.turno].has(p.propuesta.quien)) p.propuesta = null;
@@ -254,6 +257,7 @@ const componentes = {
       const primera = await sacarCarta(p, ctx);
       if (!primera) throw new Error('Ningún clip disponible');
       if (p.fase === 'fin') return undefined;
+      p.equipos.forEach((e, n) => e.forEach((u) => p.fijos.set(u, n)));
       poner(p, primera);
       return await i.editReply(vista(p));
     } catch (err) {

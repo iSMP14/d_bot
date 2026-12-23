@@ -176,3 +176,20 @@ test('se va si el canal queda vacío, por inactividad o si lo desconectan', asyn
   await new Promise((r) => { setImmediate(r); });
   assert.match(tarjeta(tablero()).description, /desconectaron/);
 });
+
+test('con la partida andando nadie se cambia de equipo, pero se puede entrar tarde', async (t) => {
+  const { e, g, p, tablero } = await mesa(t);
+  const [a, b, c] = g;
+  const equipos = () => tarjeta(tablero()).fields.map((f) => f.value.split('\n')[0]);
+  await e.comando(a, 'hitster');
+  await p(b, 'equipo1'); await p(b, 'equipo2'); // antes de empezar sí se puede
+  await p(a, 'empezar');
+  assert.match(texto(await p(b, 'equipo1')), /Ya jugaste por el Equipo 2/);
+  assert.deepEqual(equipos(), ['<@1>', '<@2>']);
+  await p(b, 'equipo2'); // sale
+  assert.match(texto(await p(b, 'equipo1')), /Ya jugaste/);
+  await p(b, 'equipo2'); // y vuelve al suyo
+  await p(c, 'equipo2'); // entra tarde
+  assert.match(texto(await p(c, 'equipo1')), /Ya jugaste/);
+  assert.deepEqual(equipos(), ['<@1>', '<@2> <@3>']);
+});
