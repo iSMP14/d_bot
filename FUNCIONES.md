@@ -51,6 +51,7 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 
 ## 8. Diversión
 - [ ] Trivia, ahorcado, gato, impostor y adivina la canción
+- [ ] `/previa`: verdad o reto, yo nunca nunca y quién es más probable, con cartas propias y nivel +18 en canales con restricción de edad
 - [ ] Citas del servidor, memes y roast con estadísticas
 
 ## 9. IA

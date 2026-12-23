@@ -91,11 +91,30 @@ Un sprint está terminado cuando:
 - [ ] Recordatorios y eventos
 - [ ] Clima, dólar, UF y traductor
 - [ ] Trivia, ahorcado, gato, impostor y adivina la canción
+- [ ] `/previa`, juego para grupos (detalle abajo)
 - [ ] Citas del servidor, memes y roast
 - [ ] Soundboard
 - [ ] Mensajes programados, con imágenes y edición
 
 **Por decidir:** si la música va en este bot o sigue en Juakoo Music.
+
+### `/previa`
+Un solo juego que mezcla tres modos y va rotando por turnos. No depende de otros sprints, así que se puede adelantar.
+
+- [ ] Partida con botón para unirse y salir, y elección de nivel: tranqui, picante o +18
+- [ ] Verdad o reto
+- [ ] Yo nunca nunca, con ranking al final
+- [ ] ¿Quién es más probable que...?, con votación secreta
+- [ ] Cartas propias del grupo: agregar, listar y borrar
+- [ ] Después: confesiones anónimas, ¿qué prefieres? y ruleta de castigos
+
+**Reglas:**
+- El nivel +18 funciona solo en canales con restricción de edad; el bot lo revisa al partir y en cada carta
+- Juega solo quien se une, y siempre se puede pasar sin castigo
+- Las cartas no piden fotos ni retos peligrosos, y el staff puede borrar cualquiera
+- En las confesiones, se avisa antes de enviar que el staff puede ver quién la mandó
+
+**Hay que hacer en Discord:** crear un canal con restricción de edad para el nivel +18.
 
 ## Sprint 9: IA
 - [ ] Chat al mencionar al bot
