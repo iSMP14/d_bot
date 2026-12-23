@@ -19,8 +19,21 @@ Las funciones y su estado están en [FUNCIONES.md](FUNCIONES.md), y los pasos pa
 | `/bienvenida texto` y `probar` | Administración | Cambia el saludo a quienes entran y muestra cómo se ve |
 | `/panel-roles` | Administración | Publica botones para que cada persona elija sus roles |
 | `/config ver` | Administración | Muestra la configuración y activa o desactiva módulos |
-| `/config canal` | Administración | Define los canales de registros y de bienvenida |
+| `/config canal` | Administración | Define los canales que usa cada módulo |
 | `/config rol` | Administración | Define el rol de staff y el rol de entrada |
+| `/programar` y `/editar` | Staff | Programa un mensaje o edita uno que mandó el bot |
+| `/automod` | Administración | Activa filtros de invitaciones, links, spam, menciones y palabras |
+| `/invitaciones` | Administración | Pausa o reanuda las invitaciones |
+| `/panel-tickets` | Administración | Publica el botón para pedir ayuda en privado |
+| `/sorteo` | Staff | Crea, termina o repite un sorteo |
+| `/rol-nivel` y `/tienda-admin` | Administración | Roles por nivel, tienda y monedas |
+| `/encuesta`, `/sugerir`, `/cumple` | Todos | Participación |
+| `/armar`, `/equipos`, `/torneo`, `/sala` | Todos | Jugar en grupo y manejar tu sala de voz |
+| `/nivel`, `/ranking` | Todos | Experiencia |
+| `/saldo`, `/diario`, `/pagar`, `/ricos`, `/tienda`, `/apostar`, `/duelo` | Todos | Monedas de juego |
+| `/previa`, `/carta` | Todos | Juego para grupos y sus cartas propias |
+| `/trivia`, `/ahorcado`, `/gato`, `/impostor`, `/cita` | Todos | Juegos y frases del servidor |
+| `/recordar`, `/clima`, `/indicadores`, `/minecraft` | Todos | Utilidades |
 | `/ayuda` | Todos | Muestra los comandos que cada persona puede usar |
 | `/ping` | Todos | Revisa si el bot responde |
 
@@ -38,6 +51,22 @@ Administración es quien tenga el permiso "Gestionar servidor". Con `/enviar`, n
 - La bienvenida se activa eligiendo su canal con `/config canal`. El rol de entrada es opcional.
 - El bot solo reparte roles sin permisos de moderación y que estén más abajo que el suyo. Necesita el permiso Gestionar roles.
 - Para cambiar un panel de roles, borra el mensaje y crea otro.
+
+## Módulos y permisos
+
+El bot funciona sin Administrador. Si falta un permiso, el comando dice cuál. Además de los anteriores:
+
+| Módulo | Permisos |
+|---|---|
+| Encuestas | Crear encuestas |
+| Tickets | Crear hilos privados, Enviar mensajes en hilos, Gestionar hilos |
+| Salas de voz | Conectar, Gestionar canales, Mover miembros |
+| Automod e invitaciones | Gestionar servidor |
+
+- El automod es el de Discord: no se aplica a quienes administran el servidor.
+- Las monedas son de juego: no se compran ni se cambian por dinero.
+- Las partidas quedan en memoria: si el bot se reinicia, se pierden. Los torneos, sorteos, grupos y recordatorios se guardan.
+- El nivel +18 de `/previa` funciona solo en canales con restricción de edad.
 
 ## Crear el bot en Discord (una vez)
 
@@ -67,6 +96,7 @@ No dejes el bot corriendo en tu PC y en Dokploy al mismo tiempo con el mismo tok
    ```
    DISCORD_TOKEN=el-token
    GUILD_ID=1426633595375714306
+   MINECRAFT_HOST=direccion-del-servidor   # opcional, para /minecraft
    ```
 3. Presiona **Deploy** y revisa los logs. Debe aparecer `Bot listo`, o el link de invitación si todavía no está en el servidor.
 

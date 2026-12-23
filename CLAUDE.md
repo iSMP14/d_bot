@@ -8,24 +8,28 @@ Bot de Discord para un solo servidor (`GUILD_ID`). Node ESM sin compilación, di
 
 ## Estructura
 - `src/index.js`: arranque, eventos y cierre
-- `src/nucleo/`: base de datos, ajustes, permisos, despacho de interacciones, envío de mensajes
+- `src/nucleo/`: base de datos, ajustes, permisos, despacho de interacciones, envío de mensajes, respuestas, tareas periódicas y partidas en memoria
 - `src/modulos/<id>/index.js`: un módulo; se registra en `src/modulos/index.js`
+- `tests/escena.js`: Discord simulado; los tests mandan interacciones por el mismo camino que el bot
 
 ## Contrato de un módulo
 ```js
 export default {
   id, nombre, descripcion,
   intents: [],                         // GatewayIntentBits que necesita
-  canales: [{ clave, nombre }],        // aparecen solos en /config canal
+  partials: [],
+  canales: [{ clave, nombre, voz }],   // aparecen solos en /config canal; voz: función que devuelve los permisos que faltan
   roles: [{ clave, nombre }],          // aparecen solos en /config rol
   comandos: [{ datos, nivel, ejecutar(i, ctx), autocompletar(i, ctx) }],
   componentes: { accion: { nivel, ejecutar(i, ctx, datos) } }, // customId "modulo:accion:dato"
   eventos: [{ nombre, ejecutar(ctx, ...args) }],
+  tareas: [{ nombre, cada, ejecutar(ctx, guild) }],
 };
 ```
 `nivel` es `todos`, `staff` o `admin`. `ctx` trae `client`, `db`, `guildId`, `ajustes`, `registro`, `log` y `bitacora`.
 
 ## Reglas
+- Responder con `abrirRespuesta`, `avisoPrivado` o `actualizar` (`src/nucleo/respuestas.js`): Discord da 3 segundos y nada debe mencionar a nadie sin querer.
 - Enviar a canales siempre con `enviarACanal` (controla las menciones) y revisar antes `permisosFaltantes`.
 - Los cambios de esquema se agregan al final de `MIGRACIONES` en `db.js`; nunca se edita una ya publicada.
 - Un intent privilegiado nuevo hay que activarlo en el Developer Portal antes de desplegar, o el bot no parte. Documentarlo en el README.

@@ -1,5 +1,7 @@
 # Funciones
 
+Marcado significa programado y con tests. Lo que falta desplegar o probar en Discord está en [ROADMAP.md](ROADMAP.md).
+
 Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 
 ## 1. Base (listo)
@@ -11,49 +13,51 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 - [x] `/ayuda` automática y `/ping`
 - [x] Despliegue en Dokploy
 
-## Mensajes (listo)
+## Mensajes
 - [x] `/enviar` a uno o varios canales, como texto o tarjeta
+- [x] `/programar` mensajes de texto
+- [x] `/editar` un mensaje ya enviado
 - [ ] Mensajes con imágenes
-- [ ] Mensajes programados
-- [ ] Editar un mensaje ya enviado
 
 ## 2. Moderación
 - [x] Ban, kick, timeout y borrado masivo
 - [x] Advertencias con historial, y anulación de casos
-- [ ] Automod: spam, links, invitaciones y palabras prohibidas
-- [ ] Registro de mensajes borrados o editados, entradas y salidas
-- [ ] Antirraid
+- [x] `/automod`: spam, links, invitaciones, menciones y palabras prohibidas
+- [x] Registro de entradas y salidas
+- [x] Aviso de raid y `/invitaciones pausar`
+- [ ] Registro de mensajes borrados o editados
 
 ## 3. Comunidad
 - [x] Bienvenida con foto de perfil y rol automático
 - [x] Roles por botones
+- [x] Tickets, sugerencias, encuestas y sorteos
+- [x] Cumpleaños y destacados
 - [ ] Tarjeta de bienvenida diseñada (imagen generada)
-- [ ] Tickets, sugerencias, encuestas y sorteos
-- [ ] Cumpleaños y starboard
 
 ## 4. Niveles y economía
-- [ ] XP por chat y voz, ranking y roles por nivel
-- [ ] Monedas ficticias, recompensa diaria, tienda y apuestas entre amigos
+- [x] XP por chat y voz, ranking y roles por nivel
+- [x] Monedas ficticias, recompensa diaria, tienda de roles, apuestas y duelos
 
 ## 5. Gaming
+- [x] `/armar`: buscar gente para jugar, con cupos
+- [x] Equipos al azar y torneos
+- [x] Estado del servidor de Minecraft
 - [ ] LoL: rango, últimas partidas, ranking y avisos
-- [ ] `/armar`: buscar gente para jugar, con cupos
-- [ ] Equipos al azar y torneos
-- [ ] Estado del servidor de Minecraft
 
 ## 6. Streaming
 - [ ] Aviso de stream en Kick y Twitch
 - [ ] Aviso de videos y clips nuevos
 
 ## 7. Voz y música
-- [ ] Canales de voz temporales
+- [x] Salas de voz temporales
 - [ ] Soundboard
 - [ ] Música con cola (por definir si va acá o en un bot aparte)
 
 ## 8. Diversión
-- [ ] Trivia, ahorcado, gato, impostor y adivina la canción
-- [ ] `/previa`: verdad o reto, yo nunca nunca y quién es más probable, con cartas propias y nivel +18 en canales con restricción de edad
-- [ ] Citas del servidor, memes y roast con estadísticas
+- [x] Trivia, ahorcado, gato e impostor
+- [x] `/previa`: verdad o reto, yo nunca nunca y quién es más probable, con cartas propias y nivel +18 en canales con restricción de edad
+- [x] Citas del servidor
+- [ ] Adivina la canción, memes y roast con estadísticas
 
 ## 9. IA
 - [ ] Chat al mencionar al bot
@@ -61,8 +65,10 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 - [ ] Límite de uso por persona
 
 ## 10. Utilidades
-- [ ] Recordatorios y eventos
-- [ ] Traductor, clima, dólar y UF
+- [x] Recordatorios
+- [x] Clima, dólar, UF, euro y UTM
+- [ ] Eventos
+- [ ] Traductor (el servidor ya tiene uno)
 
 ## 11. Panel web
 - [ ] Configuración y estadísticas, con login de Discord

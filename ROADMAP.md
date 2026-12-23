@@ -12,12 +12,12 @@ Un sprint está terminado cuando:
 | 0 | Base, mensajes y despliegue | Listo |
 | 1 | Pendientes de operación | En curso |
 | 2 | Moderación básica | Desplegado, faltan pruebas con una persona |
-| 3 | Comunidad | En curso |
-| 4 | Gaming y voz | Pendiente |
-| 5 | Automod y registros | Pendiente |
-| 6 | Niveles y economía | Pendiente |
-| 7 | LoL, Minecraft y streaming | Pendiente |
-| 8 | Utilidades y diversión | Pendiente |
+| 3 | Comunidad | Programado, falta desplegar y probar |
+| 4 | Gaming y voz | Programado, falta desplegar y probar |
+| 5 | Automod y registros | Programado en parte, falta desplegar y probar |
+| 6 | Niveles y economía | Programado, falta desplegar y probar |
+| 7 | LoL, Minecraft y streaming | Solo Minecraft, faltan accesos |
+| 8 | Utilidades y diversión | Programado en parte, falta desplegar y probar |
 | 9 | IA | Pendiente |
 | 10 | Panel web | Pendiente |
 
@@ -52,74 +52,81 @@ Un sprint está terminado cuando:
 ## Sprint 3: comunidad
 - [x] Bienvenida con foto de perfil y rol automático
 - [x] Roles por botones
-- [ ] Desplegar y probar las dos anteriores
+- [x] Encuestas, sorteos y sugerencias
+- [x] Tickets, en hilos privados
+- [x] Cumpleaños y destacados
 - [ ] Tarjeta de bienvenida diseñada (revisar antes que la librería de imágenes funcione en el servidor, que no tiene AVX2)
-- [ ] Encuestas, sorteos y sugerencias
-- [ ] Tickets
-- [ ] Cumpleaños y starboard
 
-**Hay que hacer en Discord:**
-- [x] Activar **Server Members Intent** en el Developer Portal
-- [x] Permiso de gestionar roles
-- [ ] Permiso de gestionar canales, para los tickets
+**Hecho en Discord:** Server Members Intent y permiso de gestionar roles.
 
 ## Sprint 4: gaming y voz
-- [ ] `/armar` para buscar gente, con cupos
-- [ ] Equipos al azar
-- [ ] Canales de voz temporales
-- [ ] Torneos
-
-**Hay que hacer en Discord:** permiso de mover miembros.
+- [x] `/armar` para buscar gente, con cupos
+- [x] `/equipos` al azar
+- [x] Salas de voz temporales y `/sala`
+- [x] `/torneo` de eliminación directa
 
 ## Sprint 5: automod y registros
-- [ ] Spam, links, invitaciones y palabras prohibidas
-- [ ] Mensajes borrados y editados, entradas y salidas
-- [ ] Antirraid
+- [x] `/automod`: spam, links, invitaciones, menciones y palabras prohibidas
+- [x] Entradas y salidas
+- [x] Aviso de raid y `/invitaciones pausar`
+- [ ] Mensajes borrados y editados
 
-**Hay que hacer en Discord:** activar **Message Content Intent** en el Developer Portal antes de desplegar.
+**Decisión:** el automod usa el de Discord. Bloquea antes de publicar, funciona con el bot apagado y no necesita leer los mensajes.
 
-**Por decidir:** palabras prohibidas, links permitidos y cuánto tiempo se guardan los mensajes borrados.
+**Por decidir:** la lista de palabras prohibidas, y si se quiere el registro de mensajes borrados. Ese sí obliga a activar Message Content Intent, a guardar lo que escribe cada persona y a definir por cuánto tiempo.
 
 ## Sprint 6: niveles y economía
-- [ ] XP por chat y voz, ranking y roles por nivel
-- [ ] Monedas ficticias, recompensa diaria y tienda
-- [ ] Apuestas entre amigos
+- [x] XP por chat y voz, `/ranking` y roles por nivel
+- [x] Monedas ficticias, `/diario`, `/pagar` y tienda de roles
+- [x] `/apostar` y `/duelo`
 
 ## Sprint 7: LoL, Minecraft y streaming
+- [x] `/minecraft`, estado del servidor
 - [ ] Rango, últimas partidas, ranking y avisos de LoL
-- [ ] Estado del servidor de Minecraft
 - [ ] Avisos de stream en Kick y Twitch, y de videos nuevos
 
-**Hace falta:** acceso a la API de Riot (revisar si se puede usar streamrank), credenciales de Twitch y Kick, y la dirección del servidor de Minecraft.
+**Hace falta:** acceso a la API de Riot (revisar si se puede usar streamrank), credenciales de Twitch y Kick, y completar `MINECRAFT_HOST` en Dokploy.
 
 ## Sprint 8: utilidades y diversión
-- [ ] Recordatorios y eventos
-- [ ] Clima, dólar, UF y traductor
-- [ ] Trivia, ahorcado, gato, impostor y adivina la canción
-- [ ] `/previa`, juego para grupos (detalle abajo)
-- [ ] Citas del servidor, memes y roast
-- [ ] Soundboard
-- [ ] Mensajes programados, con imágenes y edición
+- [x] `/recordar`
+- [x] `/clima` e `/indicadores`
+- [x] Trivia, ahorcado, gato e impostor
+- [x] `/previa` (detalle abajo)
+- [x] Citas del servidor
+- [x] `/programar` y `/editar`
+- [ ] Mensajes con imágenes
+- [ ] Eventos
+- [ ] Adivina la canción y soundboard: necesitan que el bot hable en un canal de voz
+- [ ] Memes y roast
+- [ ] Traductor: el servidor ya tiene uno, ver si vale la pena
 
 **Por decidir:** si la música va en este bot o sigue en Juakoo Music.
 
 ### `/previa`
-Un solo juego que mezcla tres modos y va rotando por turnos. No depende de otros sprints, así que se puede adelantar.
+Un solo juego que mezcla tres modos y va rotando por turnos.
 
-- [ ] Partida con botón para unirse y salir, y elección de nivel: tranqui, picante o +18
-- [ ] Verdad o reto
-- [ ] Yo nunca nunca, con ranking al final
-- [ ] ¿Quién es más probable que...?, con votación secreta
-- [ ] Cartas propias del grupo: agregar, listar y borrar
+- [x] Partida con botón para unirse y salir, y elección de nivel: tranqui, picante o +18
+- [x] Verdad o reto
+- [x] Yo nunca nunca, con ranking al final
+- [x] ¿Quién es más probable que...?, con votación secreta
+- [x] Cartas propias del grupo con `/carta`: agregar, listar y borrar
 - [ ] Después: confesiones anónimas, ¿qué prefieres? y ruleta de castigos
 
 **Reglas:**
 - El nivel +18 funciona solo en canales con restricción de edad; el bot lo revisa al partir y en cada carta
 - Juega solo quien se une, y siempre se puede pasar sin castigo
-- Las cartas no piden fotos ni retos peligrosos, y el staff puede borrar cualquiera
+- Las cartas incluidas no piden fotos ni retos peligrosos, y el staff puede borrar cualquier carta propia
 - En las confesiones, se avisa antes de enviar que el staff puede ver quién la mandó
 
-**Hay que hacer en Discord:** crear un canal con restricción de edad para el nivel +18.
+## Al desplegar los sprints 3 a 8
+**Hay que hacer en Discord:**
+- [ ] Dar al rol Kuromi Bot estos permisos: crear encuestas, crear hilos privados, enviar mensajes en hilos, gestionar hilos, conectar, gestionar canales, mover miembros y gestionar servidor
+- [ ] Elegir con `/config canal`: bienvenida, sugerencias, cumpleaños, destacados, crear sala de voz y subidas de nivel. Lo que no tenga canal no publica nada
+- [ ] Crear un canal con restricción de edad para `/previa` +18
+
+**Hay que probar en `#kuromi-test`:**
+- [ ] Un comando de cada módulo, con dos personas en los que lo necesitan
+- [ ] Las salas de voz y un filtro de `/automod`, que dependen de Discord y no se pueden simular bien
 
 ## Sprint 9: IA
 - [ ] Chat al mencionar al bot
