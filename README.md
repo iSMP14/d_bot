@@ -28,7 +28,7 @@
 | **Cumpleaños y destacados** | Saludo a las 9:00 y mensajes que juntan 3 ⭐ |
 | **Gaming y salas de voz** | Buscar gente, equipos, torneos y canales de voz que se crean solos |
 | **Niveles y economía** | Experiencia por chat y voz, monedas de juego, tienda y duelos |
-| **Juegos** | `/previa`, trivia, ahorcado, gato, impostor y citas del servidor |
+| **Juegos** | `/hitster`, `/previa`, trivia, ahorcado, gato, impostor y citas del servidor |
 | **Utilidades** | Recordatorios, clima, dólar, UF y estado del servidor de Minecraft |
 
 Cada módulo se puede apagar con `/config ver`. El bot funciona en un solo servidor y no necesita permiso de Administrador.
@@ -45,6 +45,7 @@ Lo que está listo y lo que falta: [FUNCIONES.md](FUNCIONES.md) y [ROADMAP.md](R
 |---|---|
 | `/previa` | Verdad o reto, yo nunca nunca y quién es más probable. Tranqui, picante o +18 |
 | `/carta` | Agrega, muestra o borra cartas propias para `/previa` |
+| `/hitster` | Suena una canción en el canal de voz y dos equipos adivinan el año |
 | `/trivia` `/ahorcado` `/gato` `/impostor` | Juegos |
 | `/cita` | Guarda frases del servidor y muestra una al azar |
 | `/armar` | Busca gente para jugar, con cupos |
@@ -117,6 +118,7 @@ La primera vez, el log muestra un link para invitarlo. Ábrelo con una cuenta qu
 | `DISCORD_TOKEN` | Sí | Token del bot |
 | `GUILD_ID` | Sí | Servidor donde funciona |
 | `MINECRAFT_HOST` | No | Dirección para `/minecraft`, por ejemplo `mc.ejemplo.cl` |
+| `HITSTER_URL` | No | Hitster de donde salen los mazos y los clips |
 | `LOG_LEVEL` | No | Detalle de los logs; `info` si no se define |
 | `DATA_DIR` | No | Carpeta de la base de datos; `./data` si no se define |
 
@@ -141,6 +143,7 @@ El link de invitación ya los pide. Si falta uno, el comando dice cuál.
 | Encuestas | Crear encuestas |
 | Tickets | Crear hilos privados, Enviar mensajes en hilos, Gestionar hilos |
 | Salas de voz | Conectar, Gestionar canales, Mover miembros |
+| Hitster | Conectar, Hablar |
 | Automod e invitaciones | Gestionar servidor |
 
 </details>

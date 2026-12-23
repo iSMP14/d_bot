@@ -10,6 +10,7 @@ services:
       GUILD_ID: ${GUILD_ID:?Falta GUILD_ID}
       LOG_LEVEL: ${LOG_LEVEL:-info}
       MINECRAFT_HOST: ${MINECRAFT_HOST:-}
+      HITSTER_URL: ${HITSTER_URL:-https://hitster.juakoo.xyz}
       TZ: America/Santiago
     volumes:
       - datos:/app/data

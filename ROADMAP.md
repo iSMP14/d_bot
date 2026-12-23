@@ -92,11 +92,12 @@ Un sprint está terminado cuando:
 - [x] `/clima` e `/indicadores`
 - [x] Trivia, ahorcado, gato e impostor
 - [x] `/previa` (detalle abajo)
+- [x] `/hitster` en canal de voz: 2 equipos, un compañero confirma y el ganador recibe 50 monedas
 - [x] Citas del servidor
 - [x] `/programar` y `/editar`
 - [ ] Mensajes con imágenes
 - [ ] Eventos
-- [ ] Adivina la canción y soundboard: necesitan que el bot hable en un canal de voz
+- [ ] Adivina la canción y soundboard: se pueden hacer con la misma conexión de voz de Hitster
 - [ ] Memes y roast
 - [ ] Traductor: el servidor ya tiene uno, ver si vale la pena
 
@@ -120,12 +121,13 @@ Un solo juego que mezcla tres modos y va rotando por turnos.
 
 ## Al desplegar los sprints 3 a 8
 **Hay que hacer en Discord:**
-- [ ] Dar al rol Kuromi Bot estos permisos: crear encuestas, crear hilos privados, enviar mensajes en hilos, gestionar hilos, conectar, gestionar canales, mover miembros y gestionar servidor
+- [ ] Dar al rol Kuromi Bot estos permisos: crear encuestas, crear hilos privados, enviar mensajes en hilos, gestionar hilos, conectar, hablar, gestionar canales, mover miembros y gestionar servidor
 - [ ] Elegir con `/config canal`: bienvenida, sugerencias, cumpleaños, destacados, crear sala de voz y subidas de nivel. Lo que no tenga canal no publica nada
 - [ ] Crear un canal con restricción de edad para `/previa` +18
 
 **Hay que probar en `#kuromi-test`:**
 - [ ] Un comando de cada módulo, con dos personas en los que lo necesitan
+- [ ] `/hitster` completo: que el audio se escuche bien y que el bot salga al terminar
 - [ ] Las salas de voz y un filtro de `/automod`, que dependen de Discord y no se pueden simular bien
 
 ## Sprint 9: IA

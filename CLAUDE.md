@@ -24,6 +24,7 @@ export default {
   componentes: { accion: { nivel, ejecutar(i, ctx, datos) } }, // customId "modulo:accion:dato"
   eventos: [{ nombre, ejecutar(ctx, ...args) }],
   tareas: [{ nombre, cada, ejecutar(ctx, guild) }],
+  cerrar(),                            // opcional, al apagar el bot
 };
 ```
 `nivel` es `todos`, `staff` o `admin`. `ctx` trae `client`, `db`, `guildId`, `ajustes`, `registro`, `log` y `bitacora`.

@@ -17,7 +17,7 @@ const PERMISOS_INVITACION = PermissionsBitField.resolve([
   P.ViewChannel, P.SendMessages, P.SendMessagesInThreads, P.EmbedLinks, P.ReadMessageHistory, P.MentionEveryone,
   P.KickMembers, P.BanMembers, P.ModerateMembers, P.ManageMessages, P.ManageRoles,
   P.SendPolls, P.CreatePrivateThreads, P.ManageThreads,
-  P.Connect, P.ManageChannels, P.MoveMembers, P.ManageGuild,
+  P.Connect, P.Speak, P.ManageChannels, P.MoveMembers, P.ManageGuild,
 ]);
 
 async function iniciar() {
@@ -49,6 +49,7 @@ async function iniciar() {
     cerrando = true;
     clearInterval(pulso);
     detenerTareas();
+    for (const modulo of modulos) modulo.cerrar?.();
     await client.destroy();
     db.close();
     process.exitCode = codigo;
