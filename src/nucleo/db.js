@@ -8,6 +8,18 @@ const MIGRACIONES = [
      clave TEXT PRIMARY KEY,
      valor TEXT NOT NULL
    ) STRICT;`,
+  `CREATE TABLE sanciones (
+     id INTEGER PRIMARY KEY,
+     usuario TEXT NOT NULL,
+     moderador TEXT NOT NULL,
+     tipo TEXT NOT NULL,
+     motivo TEXT NOT NULL,
+     minutos INTEGER,
+     creada INTEGER NOT NULL,
+     anulada INTEGER,
+     anulada_por TEXT
+   ) STRICT;
+   CREATE INDEX sanciones_usuario ON sanciones (usuario, id);`,
 ];
 
 export function abrirDb(dir) {

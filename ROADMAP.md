@@ -11,7 +11,7 @@ Un sprint está terminado cuando:
 |---|---|---|
 | 0 | Base, mensajes y despliegue | Listo |
 | 1 | Pendientes de operación | En curso |
-| 2 | Moderación básica | Siguiente |
+| 2 | Moderación básica | Por desplegar y probar |
 | 3 | Comunidad | Pendiente |
 | 4 | Gaming y voz | Pendiente |
 | 5 | Automod y registros | Pendiente |
@@ -36,16 +36,17 @@ Un sprint está terminado cuando:
 - [ ] Ampliar los rangos de IP de Docker en el servidor. Hoy no se pueden crear redes nuevas y el sprint 10 lo puede necesitar
 
 ## Sprint 2: moderación básica
-- [ ] `/advertir` e `/historial`
-- [ ] `/timeout` y `/limpiar`
-- [ ] `/kick`, `/ban` y `/desbanear`, con confirmación
-- [ ] Nadie puede sancionar al dueño, a sí mismo ni a un rol igual o superior
+- [x] `/advertir`, `/historial` y `/anular`
+- [x] `/timeout` y `/limpiar`
+- [x] `/kick`, `/ban` y `/desbanear`, con confirmación
+- [x] Nadie puede sancionar al dueño, a sí mismo ni a un rol igual o superior
+- [ ] Desplegar y probar en `#kuromi-test`
 
 **Hay que hacer en Discord:**
 - Permisos para Kuromi Bot: expulsar miembros, banear miembros, aislar temporalmente a miembros y gestionar mensajes
 - Subir el rol Kuromi Bot por sobre los roles que va a moderar
 
-**Por decidir:** si el staff también puede usar `/kick` y `/ban`, o solo administración.
+**Decisión:** `/kick` y `/ban` quedan solo para administración. Para cambiarlo, basta con editar su `nivel` en `expulsiones.js`.
 
 ## Sprint 3: comunidad
 - [ ] Bienvenida con imagen y rol automático

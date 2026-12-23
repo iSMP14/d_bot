@@ -18,8 +18,8 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 - [ ] Editar un mensaje ya enviado
 
 ## 2. Moderación
-- [ ] Ban, kick, timeout y borrado masivo
-- [ ] Advertencias con historial
+- [x] Ban, kick, timeout y borrado masivo
+- [x] Advertencias con historial, y anulación de casos
 - [ ] Automod: spam, links, invitaciones y palabras prohibidas
 - [ ] Registro de mensajes borrados o editados, entradas y salidas
 - [ ] Antirraid

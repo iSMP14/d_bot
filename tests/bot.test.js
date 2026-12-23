@@ -100,7 +100,10 @@ test('los ajustes sobreviven a un reinicio', () => {
 test('los comandos y formularios cumplen el formato de Discord', () => {
   const { ctx } = preparar();
   const nombres = ctx.registro.comandosActivos().map((c) => c.datos.toJSON().name);
-  assert.deepEqual(nombres, ['config', 'ayuda', 'ping', 'enviar']);
+  assert.deepEqual(nombres, [
+    'config', 'ayuda', 'ping', 'enviar',
+    'advertir', 'historial', 'timeout', 'limpiar', 'kick', 'ban', 'desbanear', 'anular',
+  ]);
   assert.equal(formulario('texto', { id: GUILD, type: ChannelType.GuildText }).toJSON().components.length, 2);
   assert.equal(formulario('tarjeta', null).toJSON().components.length, 3);
 });
