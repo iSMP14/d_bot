@@ -1,0 +1,119 @@
+# Roadmap
+
+Pasos para dejar el bot al 100%, en orden. El detalle de cada función está en [FUNCIONES.md](FUNCIONES.md).
+
+Un sprint está terminado cuando:
+- Pasan los tests (`npm test`).
+- Está desplegado en Dokploy y probado en `#kuromi-test`.
+- Sus funciones están marcadas en `FUNCIONES.md` y el README está al día.
+
+| Sprint | Contenido | Estado |
+|---|---|---|
+| 0 | Base, mensajes y despliegue | Listo |
+| 1 | Pendientes de operación | En curso |
+| 2 | Moderación básica | Siguiente |
+| 3 | Comunidad | Pendiente |
+| 4 | Gaming y voz | Pendiente |
+| 5 | Automod y registros | Pendiente |
+| 6 | Niveles y economía | Pendiente |
+| 7 | LoL, Minecraft y streaming | Pendiente |
+| 8 | Utilidades y diversión | Pendiente |
+| 9 | IA | Pendiente |
+| 10 | Panel web | Pendiente |
+
+## Sprint 0: base (listo)
+- [x] Comandos, permisos, `/config`, `/ayuda`, `/ping`
+- [x] `/enviar` como texto y tarjeta
+- [x] App propia en Discord y despliegue en Dokploy
+- [x] La configuración se mantiene entre despliegues
+
+## Sprint 1: pendientes de operación
+- [ ] Encontrar la causa de "La aplicación no respondió" (pasó dos veces el 22-12-2026). Si se repite, buscar `Interacción lenta` en los logs
+- [ ] Probar `/enviar` a dos canales a la vez
+- [ ] Confirmar con Javier si se usa el Kuromi antiguo y, si no, sacarlo del servidor
+- [ ] Respaldo automático del volumen `datos` en Dokploy, y probar una restauración
+- [ ] Despliegue automático: webhook de Dokploy en el repo (lo agrega el dueño del repo)
+- [ ] Ampliar los rangos de IP de Docker en el servidor. Hoy no se pueden crear redes nuevas y el sprint 10 lo puede necesitar
+
+## Sprint 2: moderación básica
+- [ ] `/advertir` e `/historial`
+- [ ] `/timeout` y `/limpiar`
+- [ ] `/kick`, `/ban` y `/desbanear`, con confirmación
+- [ ] Nadie puede sancionar al dueño, a sí mismo ni a un rol igual o superior
+
+**Hay que hacer en Discord:**
+- Permisos para Kuromi Bot: expulsar miembros, banear miembros, aislar temporalmente a miembros y gestionar mensajes
+- Subir el rol Kuromi Bot por sobre los roles que va a moderar
+
+**Por decidir:** si el staff también puede usar `/kick` y `/ban`, o solo administración.
+
+## Sprint 3: comunidad
+- [ ] Bienvenida con imagen y rol automático
+- [ ] Roles por botones
+- [ ] Encuestas, sorteos y sugerencias
+- [ ] Tickets
+- [ ] Cumpleaños y starboard
+
+**Hay que hacer en Discord:**
+- Activar **Server Members Intent** en el Developer Portal antes de desplegar, o el bot no parte
+- Permisos: gestionar roles y gestionar canales
+
+## Sprint 4: gaming y voz
+- [ ] `/armar` para buscar gente, con cupos
+- [ ] Equipos al azar
+- [ ] Canales de voz temporales
+- [ ] Torneos
+
+**Hay que hacer en Discord:** permiso de mover miembros.
+
+## Sprint 5: automod y registros
+- [ ] Spam, links, invitaciones y palabras prohibidas
+- [ ] Mensajes borrados y editados, entradas y salidas
+- [ ] Antirraid
+
+**Hay que hacer en Discord:** activar **Message Content Intent** en el Developer Portal antes de desplegar.
+
+**Por decidir:** palabras prohibidas, links permitidos y cuánto tiempo se guardan los mensajes borrados.
+
+## Sprint 6: niveles y economía
+- [ ] XP por chat y voz, ranking y roles por nivel
+- [ ] Monedas ficticias, recompensa diaria y tienda
+- [ ] Apuestas entre amigos
+
+## Sprint 7: LoL, Minecraft y streaming
+- [ ] Rango, últimas partidas, ranking y avisos de LoL
+- [ ] Estado del servidor de Minecraft
+- [ ] Avisos de stream en Kick y Twitch, y de videos nuevos
+
+**Hace falta:** acceso a la API de Riot (revisar si se puede usar streamrank), credenciales de Twitch y Kick, y la dirección del servidor de Minecraft.
+
+## Sprint 8: utilidades y diversión
+- [ ] Recordatorios y eventos
+- [ ] Clima, dólar, UF y traductor
+- [ ] Trivia, ahorcado, gato, impostor y adivina la canción
+- [ ] Citas del servidor, memes y roast
+- [ ] Soundboard
+- [ ] Mensajes programados, con imágenes y edición
+
+**Por decidir:** si la música va en este bot o sigue en Juakoo Music.
+
+## Sprint 9: IA
+- [ ] Chat al mencionar al bot
+- [ ] `/resumen` de un canal
+- [ ] Límite de uso por persona y tope de gasto mensual
+
+**Hace falta:** una clave de API, que es de pago, y el Message Content Intent del sprint 5. Avisar en el servidor que los mensajes de esos canales se envían a un servicio externo.
+
+## Sprint 10: panel web
+- [ ] Login con Discord, solo para administración
+- [ ] Configuración y módulos
+- [ ] Estadísticas
+
+**Hace falta:** subdominio en juakoo.xyz, client secret de la app y una red compartida con Traefik.
+
+## Revisión final
+- [ ] Probar todos los comandos con una cuenta sin permisos, una de staff y una de administración
+- [ ] Reiniciar el servidor y confirmar que el bot vuelve solo
+- [ ] Restaurar un respaldo
+- [ ] Revisar que el bot no tenga permisos que no usa
+- [ ] README y `/ayuda` al día

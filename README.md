@@ -2,7 +2,7 @@
 
 Bot de Discord modular para un solo servidor. Hecho con Node.js, discord.js y SQLite.
 
-La lista completa de funciones y su estado está en [FUNCIONES.md](FUNCIONES.md).
+Las funciones y su estado están en [FUNCIONES.md](FUNCIONES.md), y los pasos para terminarlo en [ROADMAP.md](ROADMAP.md).
 
 ## Comandos
 
