@@ -28,7 +28,7 @@
 | **Cumpleaños y destacados** | Saludo a las 9:00 y mensajes que juntan 3 ⭐ |
 | **Gaming y salas de voz** | Buscar gente, equipos, torneos y canales de voz que se crean solos |
 | **Niveles y economía** | Experiencia por chat y voz, monedas de juego, tienda y duelos |
-| **Juegos** | `/hitster`, `/previa`, trivia, ahorcado, gato, impostor y citas del servidor |
+| **Juegos** | `/hitster`, `/nsfw`, trivia, ahorcado, gato, impostor y citas del servidor |
 | **Utilidades** | Recordatorios, clima, dólar, UF y estado del servidor de Minecraft |
 
 Cada módulo se puede apagar con `/config ver`. El bot funciona en un solo servidor y no necesita permiso de Administrador.
@@ -43,8 +43,8 @@ Lo que está listo y lo que falta: [FUNCIONES.md](FUNCIONES.md) y [ROADMAP.md](R
 
 | Comando | Qué hace |
 |---|---|
-| `/previa` | Verdad o reto, yo nunca nunca y quién es más probable. Tranqui, picante o +18 |
-| `/carta` | Agrega, muestra o borra cartas propias para `/previa` |
+| `/nsfw` | Verdad o reto, yo nunca nunca y quién es más probable. Tranqui, picante o +18 |
+| `/carta` | Agrega, muestra o borra cartas propias para `/nsfw` |
 | `/hitster` | Suena una canción en el canal de voz y dos equipos adivinan el año |
 | `/trivia` `/ahorcado` `/gato` `/impostor` | Juegos |
 | `/cita` | Guarda frases del servidor y muestra una al azar |
@@ -156,7 +156,7 @@ El link de invitación ya los pide. Si falta uno, el comando dice cuál.
 - Con `/enviar`, nadie escribe donde no podría escribir por su cuenta, ni menciona a todos sin tener ese permiso.
 - El bot solo reparte roles sin permisos de moderación.
 - El automod es el de Discord: no se aplica a quienes administran el servidor.
-- El nivel +18 de `/previa` funciona solo en canales con restricción de edad.
+- El nivel +18 de `/nsfw` funciona solo en canales con restricción de edad.
 - Las monedas son de juego: no se compran ni se cambian por dinero.
 
 </details>

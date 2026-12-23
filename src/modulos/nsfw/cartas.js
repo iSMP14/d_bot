@@ -31,7 +31,7 @@ const opciones = (mapa) => Object.entries(mapa).map(([value, name]) => ({ name, 
 
 export const carta = {
   nivel: 'todos',
-  datos: new SlashCommandBuilder().setName('carta').setDescription('Cartas propias del grupo para /previa')
+  datos: new SlashCommandBuilder().setName('carta').setDescription('Cartas propias del grupo para /nsfw')
     .addSubcommand((s) => s.setName('agregar').setDescription('Agrega una carta')
       .addStringOption((o) => o.setName('tipo').setDescription('Dónde sale').setRequired(true).addChoices(...opciones(TIPOS)))
       .addStringOption((o) => o.setName('nivel').setDescription('Nivel').setRequired(true).addChoices(...opciones(NIVELES)))

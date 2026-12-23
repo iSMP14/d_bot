@@ -16,7 +16,7 @@ export const partidas = crearPartidas();
 const m = (id) => `<@${id}>`;
 const fila = (...c) => new ActionRowBuilder().addComponents(...c);
 const boton = (p, accion, label, style = ButtonStyle.Secondary) => new ButtonBuilder()
-  .setCustomId(`previa:${accion}:${p.id}:${p.numero}`).setLabel(label).setStyle(style);
+  .setCustomId(`nsfw:${accion}:${p.id}:${p.numero}`).setLabel(label).setStyle(style);
 
 /** Saca una carta sin repetir hasta que se acabe el mazo. */
 function sacar(p, ctx, tipo) {
@@ -26,7 +26,7 @@ function sacar(p, ctx, tipo) {
 
 function sala(p) {
   return {
-    embeds: [new EmbedBuilder().setColor(COLOR).setTitle(`Previa: ${NIVELES[p.nivel]}`).setDescription([
+    embeds: [new EmbedBuilder().setColor(COLOR).setTitle(`NSFW: ${NIVELES[p.nivel]}`).setDescription([
       'Verdad o reto, yo nunca nunca y quién es más probable, por turnos.', 'Puedes pasar cualquier carta y salirte cuando quieras.', '',
       `**Juegan (${p.jugadores.size}, mínimo ${MINIMO}):**`, [...p.jugadores.keys()].map(m).join('\n') || 'nadie',
     ].join('\n'))],
@@ -71,7 +71,7 @@ function vista(p) {
   }
   embed.setDescription(`${pregunta}\n\n${votos}\nEl voto es secreto.`);
   return { ...base, components: [
-    fila(new StringSelectMenuBuilder().setCustomId(`previa:votar:${p.id}:${p.numero}`).setPlaceholder('Elige a alguien')
+    fila(new StringSelectMenuBuilder().setCustomId(`nsfw:votar:${p.id}:${p.numero}`).setPlaceholder('Elige a alguien')
       .addOptions([...p.jugadores].map(([value, nombre]) => ({ label: nombre.slice(0, 100), value })))),
     fila(boton(p, 'paso', 'Paso'), boton(p, 'cerrar', 'Ver resultado')), pie(p),
   ] };
@@ -80,7 +80,7 @@ function vista(p) {
 function final(p, motivo) {
   const orden = [...p.puntos].filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 10);
   return {
-    embeds: [new EmbedBuilder().setColor(COLOR).setTitle('Fin de la previa').setDescription([
+    embeds: [new EmbedBuilder().setColor(COLOR).setTitle('Fin de la partida').setDescription([
       ...(motivo ? [motivo, ''] : []),
       ...(orden.length ? ['**Los que más han hecho cosas (Yo nunca nunca):**', ...orden.map(([j, n], k) => `${k + 1}. ${m(j)}: ${n}`)] : ['Gracias por jugar.']),
     ].join('\n'))],
@@ -204,14 +204,14 @@ const componentes = {
 
 const comando = {
   nivel: 'todos',
-  datos: new SlashCommandBuilder().setName('previa').setDescription('Verdad o reto, yo nunca nunca y quién es más probable')
+  datos: new SlashCommandBuilder().setName('nsfw').setDescription('Verdad o reto, yo nunca nunca y quién es más probable')
     .addStringOption((o) => o.setName('nivel').setDescription('El +18 funciona solo en canales con restricción de edad').setRequired(true)
       .addChoices(...Object.entries(NIVELES).map(([value, name]) => ({ name, value })))),
   async ejecutar(i, ctx) {
     const nivel = i.options.getString('nivel', true);
     if (nivel === 'mas18' && !esMas18(i.channel)) return avisoPrivado(i, 'El nivel +18 funciona solo en canales con restricción de edad.');
     const otra = partidas.enCanal(i.channelId);
-    if (otra && !manda(i, otra, ctx)) return avisoPrivado(i, 'Ya hay una previa en este canal. La termina quien la creó o el staff.');
+    if (otra && !manda(i, otra, ctx)) return avisoPrivado(i, 'Ya hay una partida en este canal. La termina quien la creó o el staff.');
     if (otra) partidas.borrar(otra.id);
     const p = partidas.crear({
       canal: i.channelId, creador: i.user.id, nivel, numero: 0, ronda: 0, carta: null, fila: [], mazos: {}, puntos: new Map(),
@@ -222,10 +222,10 @@ const comando = {
 };
 
 export default {
-  id: 'previa',
-  nombre: 'Previa',
+  id: 'nsfw',
+  nombre: 'NSFW',
   descripcion: 'Verdad o reto, yo nunca nunca y quién es más probable, con cartas propias',
   comandos: [comando, carta],
   componentes,
-  tareas: [{ nombre: 'previas abandonadas', cada: 600_000, ejecutar: () => partidas.limpiar() }],
+  tareas: [{ nombre: 'partidas abandonadas', cada: 600_000, ejecutar: () => partidas.limpiar() }],
 };

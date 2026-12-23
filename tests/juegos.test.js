@@ -7,8 +7,8 @@ import { estado, partidasAhorcado, simple } from '../src/modulos/juegos/ahorcado
 import { resultado } from '../src/modulos/juegos/gato.js';
 import { masVotado, partidasImpostor } from '../src/modulos/juegos/impostor.js';
 import { partidasTrivia } from '../src/modulos/juegos/trivia.js';
-import { partidas } from '../src/modulos/previa/index.js';
-import MAZO, { NIVELES, TIPOS } from '../src/modulos/previa/mazo.js';
+import { partidas } from '../src/modulos/nsfw/index.js';
+import MAZO, { NIVELES, TIPOS } from '../src/modulos/nsfw/mazo.js';
 
 const id = (m, accion) => ids(m).find((x) => x.split(':')[1] === accion);
 const texto = (r) => r[0].content ?? tarjeta(r[0]).description;
@@ -118,14 +118,14 @@ async function previa(nivel = 'tranqui', cantidad = 3, extra = {}) {
   const e = crearEscena();
   Object.assign(e.general, extra);
   const g = Array.from({ length: cantidad }, (_, n) => e.miembro(String(n + 1)));
-  await e.comando(g[0], 'previa', { nivel });
+  await e.comando(g[0], 'nsfw', { nivel });
   const ultimo = () => e.general.enviados.at(-1);
   const p = (q, accion, x) => { const message = ultimo(); return e.boton(q, id(message, accion), { message, ...x }); };
   for (const q of g.slice(1)) await p(q, 'unir');
   return { e, g, p, ultimo, partida: partidas.enCanal('general') };
 }
 
-test('/previa: una ronda completa de los tres modos', async () => {
+test('/nsfw: una ronda completa de los tres modos', async () => {
   const { e, g, p, ultimo, partida } = await previa();
   assert.match(texto(await p(g[1], 'empezar')), /Empieza quien/);
   await p(g[0], 'empezar');
@@ -153,15 +153,15 @@ test('/previa: una ronda completa de los tres modos', async () => {
   assert.match(tarjeta(ultimo()).description, /<@2>: 1 voto/);
   await p(g[0], 'siguiente');
   assert.notEqual(partida.carta.quien, quien.id);
-  assert.match(texto(await e.boton(quien, `previa:verdad:${partida.id}:1`, { message: vieja })), /ya pasó/);
+  assert.match(texto(await e.boton(quien, `nsfw:verdad:${partida.id}:1`, { message: vieja })), /ya pasó/);
   assert.match(texto(await p(g[1], 'fin')), /La termina/);
   await p(g[0], 'fin');
   assert.match(tarjeta(ultimo()).description, /<@1>: 1[\s\S]*<@3>: 1/);
 });
 
-test('/previa +18 solo con restricción de edad, revisada en cada carta', async () => {
+test('/nsfw +18 solo con restricción de edad, revisada en cada carta', async () => {
   const e = crearEscena();
-  assert.match(texto(await e.comando(e.miembro('1'), 'previa', { nivel: 'mas18' })), /restricción de edad/);
+  assert.match(texto(await e.comando(e.miembro('1'), 'nsfw', { nivel: 'mas18' })), /restricción de edad/);
   const j = await previa('mas18', 2, { nsfw: true });
   await j.p(j.g[0], 'empezar');
   j.e.general.nsfw = false;
@@ -172,11 +172,11 @@ test('/previa +18 solo con restricción de edad, revisada en cada carta', async 
   // Un hilo dentro de un canal +18 también vale.
   const padre = e.canal('adulto', { nsfw: true });
   const hilo = e.canal('hilo', { isThread: () => true, parent: padre });
-  await e.comando(e.miembro('1'), 'previa', { nivel: 'mas18' }, { canal: hilo });
+  await e.comando(e.miembro('1'), 'nsfw', { nivel: 'mas18' }, { canal: hilo });
   assert.equal(partidas.enCanal('hilo').nivel, 'mas18');
 });
 
-test('/previa aguanta entradas y salidas a mitad de partida', async () => {
+test('/nsfw aguanta entradas y salidas a mitad de partida', async () => {
   const { e, g, p, ultimo, partida } = await previa();
   await p(g[0], 'empezar');
   const quien = g.find((q) => q.id === partida.carta.quien);
@@ -188,10 +188,10 @@ test('/previa aguanta entradas y salidas a mitad de partida', async () => {
   assert.match(tarjeta(ultimo()).description, /Yo sí:\*\* 1/);
   await p(a, 'siguiente');
   assert.match(tarjeta(ultimo()).description, /pocas personas/);
-  assert.match(texto(await e.boton(a, `previa:unir:${partida.id}:2`, {})), /ya terminó/);
+  assert.match(texto(await e.boton(a, `nsfw:unir:${partida.id}:2`, {})), /ya terminó/);
 });
 
-test('/previa: muchas rondas no se caen ni repiten cartas antes de tiempo', async () => {
+test('/nsfw: muchas rondas no se caen ni repiten cartas antes de tiempo', async () => {
   const { g, p, partida } = await previa('picante', 4);
   await p(g[0], 'empezar');
   const vistas = [];

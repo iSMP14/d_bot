@@ -9,8 +9,8 @@ import juegos from './juegos/index.js';
 import mensajes from './mensajes/index.js';
 import moderacion from './moderacion/index.js';
 import niveles from './niveles/index.js';
+import nsfw from './nsfw/index.js';
 import participacion from './participacion/index.js';
-import previa from './previa/index.js';
 import proteccion from './proteccion/index.js';
 import tickets from './tickets/index.js';
 import utilidades from './utilidades/index.js';
@@ -19,5 +19,5 @@ import voz from './voz/index.js';
 // Para sumar un módulo: crea su carpeta y agrégalo acá. El orden es el de /ayuda.
 export const modulos = [
   base, mensajes, moderacion, comunidad, participacion, tickets, cumples, destacados,
-  gaming, voz, proteccion, niveles, economia, utilidades, juegos, previa, hitster,
+  gaming, voz, proteccion, niveles, economia, utilidades, juegos, nsfw, hitster,
 ];

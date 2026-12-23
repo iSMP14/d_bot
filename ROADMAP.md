@@ -91,7 +91,7 @@ Un sprint está terminado cuando:
 - [x] `/recordar`
 - [x] `/clima` e `/indicadores`
 - [x] Trivia, ahorcado, gato e impostor
-- [x] `/previa` (detalle abajo)
+- [x] `/nsfw` (detalle abajo)
 - [x] `/hitster` en canal de voz: 2 equipos, un compañero confirma y el ganador recibe 50 monedas
 - [x] Citas del servidor
 - [x] `/programar` y `/editar`
@@ -103,7 +103,7 @@ Un sprint está terminado cuando:
 
 **Por decidir:** si la música va en este bot o sigue en Juakoo Music.
 
-### `/previa`
+### `/nsfw`
 Un solo juego que mezcla tres modos y va rotando por turnos.
 
 - [x] Partida con botón para unirse y salir, y elección de nivel: tranqui, picante o +18
@@ -121,9 +121,9 @@ Un solo juego que mezcla tres modos y va rotando por turnos.
 
 ## Al desplegar los sprints 3 a 8
 **Hay que hacer en Discord:**
-- [ ] Dar al rol Kuromi Bot estos permisos: crear encuestas, crear hilos privados, enviar mensajes en hilos, gestionar hilos, conectar, hablar, gestionar canales, mover miembros y gestionar servidor
+- [x] Dar al rol Kuromi Bot estos permisos: crear encuestas, crear hilos privados, enviar mensajes en hilos, gestionar hilos, conectar, hablar, gestionar canales, mover miembros y gestionar servidor
 - [ ] Elegir con `/config canal`: bienvenida, sugerencias, cumpleaños, destacados, crear sala de voz y subidas de nivel. Lo que no tenga canal no publica nada
-- [ ] Crear un canal con restricción de edad para `/previa` +18
+- [x] Crear un canal con restricción de edad para `/nsfw` +18 (`#nsfw-18`)
 
 **Hay que probar en `#kuromi-test`:**
 - [ ] Un comando de cada módulo, con dos personas en los que lo necesitan
