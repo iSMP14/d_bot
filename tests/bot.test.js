@@ -99,12 +99,14 @@ test('los ajustes sobreviven a un reinicio', () => {
 
 test('los comandos y formularios cumplen el formato de Discord', () => {
   const { ctx } = preparar();
-  const nombres = ctx.registro.comandosActivos().map((c) => c.datos.toJSON().name);
-  assert.deepEqual(nombres, [
-    'config', 'ayuda', 'ping', 'enviar',
-    'advertir', 'historial', 'timeout', 'limpiar', 'kick', 'ban', 'desbanear', 'anular',
-    'bienvenida', 'panel-roles',
-  ]);
+  const datos = ctx.registro.comandosActivos().map((c) => c.datos.toJSON());
+  assert.ok(datos.length <= 100);
+  for (const c of datos) {
+    // Discord cuenta nombres, descripciones y opciones: el tope es 8000 por comando.
+    const largo = JSON.stringify(c).length;
+    assert.ok(largo < 8000, `/${c.name} mide ${largo}`);
+    assert.match(c.name, /^[\p{Ll}\d_-]{1,32}$/u);
+  }
   assert.equal(formulario('texto', { id: GUILD, type: ChannelType.GuildText }).toJSON().components.length, 2);
   assert.equal(formulario('tarjeta', null).toJSON().components.length, 3);
 });

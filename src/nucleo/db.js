@@ -20,6 +20,31 @@ const MIGRACIONES = [
      anulada_por TEXT
    ) STRICT;
    CREATE INDEX sanciones_usuario ON sanciones (usuario, id);`,
+  `CREATE TABLE sorteos (
+     id INTEGER PRIMARY KEY, canal TEXT NOT NULL, mensaje TEXT, premio TEXT NOT NULL,
+     ganadores INTEGER NOT NULL, termina INTEGER NOT NULL, creador TEXT NOT NULL, terminado INTEGER
+   ) STRICT;
+   CREATE TABLE sorteo_participantes (
+     sorteo INTEGER NOT NULL REFERENCES sorteos (id) ON DELETE CASCADE, usuario TEXT NOT NULL,
+     gano INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (sorteo, usuario)
+   ) STRICT, WITHOUT ROWID;
+   CREATE TABLE sugerencias (
+     id INTEGER PRIMARY KEY, autor TEXT NOT NULL, texto TEXT NOT NULL, creada INTEGER NOT NULL,
+     estado TEXT NOT NULL DEFAULT 'abierta', resuelta_por TEXT
+   ) STRICT;
+   CREATE TABLE sugerencia_votos (
+     sugerencia INTEGER NOT NULL REFERENCES sugerencias (id) ON DELETE CASCADE, usuario TEXT NOT NULL,
+     valor INTEGER NOT NULL, PRIMARY KEY (sugerencia, usuario)
+   ) STRICT, WITHOUT ROWID;
+   CREATE TABLE tickets (
+     id INTEGER PRIMARY KEY, usuario TEXT NOT NULL, hilo TEXT, asunto TEXT NOT NULL,
+     abierto INTEGER NOT NULL, cerrado INTEGER, cerrado_por TEXT
+   ) STRICT;
+   CREATE UNIQUE INDEX ticket_abierto ON tickets (usuario) WHERE cerrado IS NULL;
+   CREATE TABLE cumples (
+     usuario TEXT PRIMARY KEY, dia INTEGER NOT NULL, mes INTEGER NOT NULL, saludado INTEGER
+   ) STRICT;
+   CREATE TABLE destacados (mensaje TEXT PRIMARY KEY, creado INTEGER NOT NULL) STRICT;`,
 ];
 
 export function abrirDb(dir) {

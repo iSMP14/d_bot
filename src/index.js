@@ -9,12 +9,14 @@ import { crearRegistro } from './nucleo/registro.js';
 import { crearBitacora } from './nucleo/mensajeria.js';
 import { crearDespachador } from './nucleo/interacciones.js';
 import { publicarComandos } from './nucleo/publicar.js';
+import { iniciarTareas } from './nucleo/tareas.js';
 import { modulos } from './modulos/index.js';
 
 // Lo mínimo para los módulos actuales. Se amplía cuando un módulo nuevo lo necesite.
 const PERMISOS_INVITACION = PermissionsBitField.resolve([
   P.ViewChannel, P.SendMessages, P.SendMessagesInThreads, P.EmbedLinks, P.ReadMessageHistory, P.MentionEveryone,
   P.KickMembers, P.BanMembers, P.ModerateMembers, P.ManageMessages, P.ManageRoles,
+  P.SendPolls, P.CreatePrivateThreads, P.ManageThreads,
 ]);
 
 async function iniciar() {
@@ -22,7 +24,12 @@ async function iniciar() {
   const db = abrirDb(DATA_DIR);
   const ajustes = crearAjustes(db);
   const registro = crearRegistro(modulos, ajustes);
-  const client = new Client({ intents: registro.intents() });
+  const client = new Client({
+    intents: registro.intents(),
+    partials: registro.partials(),
+    // Nada menciona a nadie salvo que se pida de forma explícita (ver enviarACanal).
+    allowedMentions: { parse: [] },
+  });
 
   const ctx = { client, db, guildId, ajustes, registro, log };
   ctx.bitacora = crearBitacora(ctx);
@@ -33,11 +40,14 @@ async function iniciar() {
     if (client.isReady()) writeFileSync(latido, '');
   }, 20_000);
 
+  const detenerTareas = iniciarTareas(ctx, modulos);
+
   let cerrando = false;
   const cerrar = async (codigo) => {
     if (cerrando) return;
     cerrando = true;
     clearInterval(pulso);
+    detenerTareas();
     await client.destroy();
     db.close();
     process.exitCode = codigo;
@@ -50,8 +60,8 @@ async function iniciar() {
   for (const modulo of modulos) {
     for (const { nombre, ejecutar } of modulo.eventos ?? []) {
       client.on(nombre, async (...args) => {
-        const guild = args[0]?.guild ?? args[1]?.guild;
-        if ((guild && guild.id !== guildId) || !ajustes.moduloActivo(modulo)) return;
+        const guild = args[0]?.guild ?? args[0]?.message?.guild ?? args[1]?.guild;
+        if (guild?.id !== guildId || !ajustes.moduloActivo(modulo)) return;
         try {
           await ejecutar(ctx, ...args);
         } catch (err) {

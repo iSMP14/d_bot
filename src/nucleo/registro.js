@@ -30,6 +30,7 @@ export function crearRegistro(modulos, ajustes) {
     comando: (nombre) => comandos.get(nombre),
     comandosActivos: () => [...comandos.values()].filter((c) => ajustes.moduloActivo(c.modulo)),
     intents: () => [...new Set(modulos.flatMap((m) => m.intents ?? []))],
+    partials: () => [...new Set(modulos.flatMap((m) => m.partials ?? []))],
     canales: () => modulos.flatMap((m) => m.canales ?? []),
     roles: () => modulos.flatMap((m) => m.roles ?? []),
   };
