@@ -12,7 +12,7 @@ export function almacen(db) {
     ORDER BY ganadas DESC, aciertos DESC, partidas, usuario LIMIT 10`);
   return {
     /** `ganador` es 0, 1 o null si empataron. */
-    guardar: ({ equipos, puntos }, ganador) => transaccion(db, () => {
+    guardar: (equipos, puntos, ganador) => transaccion(db, () => {
       equipos.forEach((e, n) => e.forEach((u) => sumar.run(u, 1, Number(n === ganador), 0, 0)));
       for (const [u, x] of puntos) sumar.run(u, 0, 0, x.aciertos, x.intentos);
     }),
@@ -32,6 +32,6 @@ export const comando = {
         `**${n + 1}.** <@${f.usuario}>`, `${plural(f.ganadas, 'victoria', 'victorias')} de ${plural(f.partidas, 'partida', 'partidas')}`,
         ...(f.intentos ? [`${Math.round((f.aciertos / f.intentos) * 100)}% de aciertos`] : []),
       ].join(' · ')).join('\n'))
-      .setFooter({ text: 'El acierto cuenta para quien elige el lugar.' })] });
+      .setFooter({ text: 'Cuenta quien jugó 3 canciones o más. El acierto es de quien elige el lugar.' })] });
   },
 };

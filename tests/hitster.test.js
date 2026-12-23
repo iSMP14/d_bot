@@ -67,6 +67,21 @@ function acertar(tablero, canciones, turno, bien = true) {
   return menu.options.find((o) => ok(o) === bien)?.value;
 }
 
+/** Juega hasta que el equipo 1 gana. `antes(n)` corre antes de revelar la canción n. */
+async function ganarUno({ p, tablero, canciones }, [a, confirma, b], antes = async () => {}) {
+  for (let n = 1; n < 60; n++) {
+    await antes(n);
+    const pedidos = globalThis.fetch.mock.calls.map((x) => String(x.arguments[0])).filter((u) => u.includes('/clips/'));
+    const { year } = canciones[Number(pedidos.at(-2).match(/clips\/(\d+)/)[1]) - 1];
+    const uno = tarjeta(tablero()).description.includes('**Equipo 1**');
+    await p(uno ? a : b, 'ubicar', { values: [acertar(tablero(), { actual: year }, 0, uno) ?? '0'] });
+    await p(uno ? confirma(n) : b, 'confirmar');
+    if (!tablero().components.length) return n;
+    await p(b, 'siguiente');
+  }
+  throw new Error('No terminó');
+}
+
 test('partida completa: confirma otra persona, no se filtra la respuesta y gana el primero en 10', async (t) => {
   const { e, g, audio, p, tablero, canciones } = await mesa(t);
   const [a, b, c] = g;
@@ -192,4 +207,20 @@ test('con la partida andando nadie se cambia de equipo, pero se puede entrar tar
   await p(c, 'equipo2'); // entra tarde
   assert.match(texto(await p(c, 'equipo1')), /Ya jugaste/);
   assert.deepEqual(equipos(), ['<@1>', '<@2> <@3>']);
+});
+
+test('la victoria y las monedas cuentan desde 3 canciones jugadas', async (t) => {
+  const { e, g, ...m } = await mesa(t);
+  const [a, b, c] = g;
+  const d = e.miembro('4'); const canal = e.guild.channels.cache.get('sala');
+  d.voice = { channel: canal, channelId: 'sala' }; canal.members.set('4', d);
+  await e.comando(a, 'hitster'); await m.p(b, 'equipo2'); await m.p(a, 'empezar');
+  // El equipo 1 gana en la canción 17: C entra con 3 por revelar y D con 2.
+  const total = await ganarUno(m, [a, (n) => (n < 15 ? a : c), b], async (n) => {
+    if (n === 15) await m.p(c, 'equipo1');
+    if (n === 16) await m.p(d, 'equipo1');
+  });
+  assert.equal(total, 17);
+  assert.deepEqual(['1', '2', '3', '4'].map((x) => monedero(e.db).saldo(x)), [50, 0, 50, 0]);
+  assert.deepEqual(ranking(e.db).mejores().map((x) => [x.usuario, x.partidas, x.ganadas]), [['1', 1, 1], ['3', 1, 1], ['2', 1, 0]]);
 });

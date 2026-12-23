@@ -15,6 +15,8 @@ import { almacen as ranking, comando as comandoRanking } from './ranking.js';
 import { voz } from './voz.js';
 
 const PREMIO = 50;
+// Canciones que hay que estar en un equipo para que cuente la partida: evita entrar justo a ganar.
+const MINIMO_CANCIONES = 3;
 const POR_EQUIPO = 10;
 const INACTIVA_MS = 20 * 60_000;
 const NECESARIOS = [[P.ViewChannel, 'Ver canal'], [P.Connect, 'Conectar'], [P.Speak, 'Hablar']];
@@ -165,7 +167,7 @@ const comando = {
 
     const p = partidas.crear({
       creador: i.user.id, voz: canal.id, canal: i.channelId, fase: 'preparando', numero: 0, turno: 0,
-      equipos: [new Set([i.user.id]), new Set()], puntos: new Map(), fijos: new Map(), editar: (x) => i.editReply(x),
+      equipos: [new Set([i.user.id]), new Set()], puntos: new Map(), fijos: new Map(), presentes: new Map(), editar: (x) => i.editReply(x),
     });
     actual = p;
     try {
@@ -219,11 +221,14 @@ const elegirEquipo = (n) => vigente(['sala', 'juego'], (i, p) => {
   return actualizar(i, vista(p));
 });
 
+/** Integrantes de cada equipo que jugaron lo suficiente para sumar la partida. */
+const validos = (p) => p.equipos.map((e) => [...e].filter((u) => p.presentes.get(u) >= MINIMO_CANCIONES));
+
 function premiar(p, ganador, ctx) {
   const economia = ctx.registro.modulo('economia');
   if (!economia || !ctx.ajustes.moduloActivo(economia)) return '';
-  for (const u of p.equipos[ganador]) unico(ctx.db, monedero).sumar(u, PREMIO);
-  return ` Cada persona del equipo recibe ${plural(PREMIO, 'moneda', 'monedas')}.`;
+  for (const u of validos(p)[ganador]) unico(ctx.db, monedero).sumar(u, PREMIO);
+  return ` Quienes jugaron al menos ${MINIMO_CANCIONES} canciones reciben ${plural(PREMIO, 'moneda', 'monedas')}.`;
 }
 
 const componentes = {
@@ -283,9 +288,10 @@ const componentes = {
     p.resultado = { bien: cabe(lugar, p.carta.year), texto: lugar.texto };
     const puntos = p.puntos.get(p.propuesta.quien) ?? { aciertos: 0, intentos: 0 };
     p.puntos.set(p.propuesta.quien, { aciertos: puntos.aciertos + Number(p.resultado.bien), intentos: puntos.intentos + 1 });
+    for (const u of p.equipos.flatMap((e) => [...e])) p.presentes.set(u, (p.presentes.get(u) ?? 0) + 1);
     if (p.resultado.bien) agregar(linea, p.carta);
     if (linea.length >= META) {
-      unico(ctx.db, ranking).guardar(p, p.turno);
+      unico(ctx.db, ranking).guardar(validos(p), p.puntos, p.turno);
       cerrar(p, `Era ${cancion(p.carta)}.\n🏆 **Ganó el ${nombre(p.turno)}.**${premiar(p, p.turno, ctx)}`);
     }
     return actualizar(i, vista(p));
@@ -306,7 +312,7 @@ const componentes = {
       poner(p, carta);
     } else {
       const [a, b] = p.lineas.map((l) => l.length);
-      unico(ctx.db, ranking).guardar(p, a === b ? null : Number(b > a));
+      unico(ctx.db, ranking).guardar(validos(p), p.puntos, a === b ? null : Number(b > a));
       cerrar(p, `Se acabaron las canciones. ${a === b ? 'Empate.' : `Ganó el ${nombre(a > b ? 0 : 1)}.`}`);
     }
     return i.editReply(vista(p));
