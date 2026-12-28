@@ -51,6 +51,9 @@ export function limpiar(m) {
     .replace(/<a?:(\w+):\d+>/g, ' $1 ')
     .replace(/\|\|.*?\|\|/gs, ' spoiler ')
     .replace(/[*_~`>|#]/g, '')
+    // Letras estiradas ("papiii", "holaaa") a una sola: si no, la voz lee "iii" como número romano.
+    .replace(/(\p{L})\1{2,}/gu, '$1')
+    .replace(/ii/gi, 'i')
     .replace(/\s+/g, ' ')
     .trim();
   if (texto) return texto.length > MAXIMO ? `${texto.slice(0, MAXIMO)}, etcétera` : texto;
