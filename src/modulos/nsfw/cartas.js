@@ -35,7 +35,7 @@ export const carta = {
     .addSubcommand((s) => s.setName('agregar').setDescription('Agrega una carta')
       .addStringOption((o) => o.setName('tipo').setDescription('Dónde sale').setRequired(true).addChoices(...opciones(TIPOS)))
       .addStringOption((o) => o.setName('nivel').setDescription('Nivel').setRequired(true).addChoices(...opciones(NIVELES)))
-      .addStringOption((o) => o.setName('texto').setDescription('Sin fotos, sin nombres y nada peligroso').setMaxLength(200).setRequired(true)))
+      .addStringOption((o) => o.setName('texto').setDescription('Sin fotos, sin nombres y nada peligroso. ¿Qué prefieres?: opción A | opción B').setMaxLength(200).setRequired(true)))
     .addSubcommand((s) => s.setName('lista').setDescription('Muestra las cartas del grupo'))
     .addSubcommand((s) => s.setName('borrar').setDescription('Borra una carta')
       .addIntegerOption((o) => o.setName('numero').setDescription('Sale en la lista').setMinValue(1).setRequired(true))),
@@ -54,6 +54,9 @@ export const carta = {
       const c = { tipo: i.options.getString('tipo', true), nivel: i.options.getString('nivel', true), texto: i.options.getString('texto', true).trim(), autor: i.user.id };
       if (c.nivel === 'mas18' && !adulto) return avisoPrivado(i, 'Las cartas +18 se agregan en un canal con restricción de edad.');
       if (!c.texto) return avisoPrivado(i, 'La carta está vacía.');
+      if (c.tipo === 'prefiere' && c.texto.split('|').filter((x) => x.trim()).length !== 2) {
+        return avisoPrivado(i, 'Escribe las dos opciones separadas por |, por ejemplo: `volar | ser invisible`.');
+      }
       if (bd.cuantas(i.user.id) >= POR_PERSONA) return avisoPrivado(i, `Tienes ${POR_PERSONA} cartas, que es el máximo. Borra alguna.`);
       const id = bd.crear(c);
       await avisoPrivado(i, `Carta ${id} agregada.`);

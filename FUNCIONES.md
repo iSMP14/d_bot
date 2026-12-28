@@ -51,16 +51,17 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 ## 7. Voz y música
 - [x] Salas de voz temporales
 - [x] TTS: lee el chat en voz a quienes están en la llamada (`/tts`), con la voz colombiana de Salomé
-- [ ] Soundboard
+- ~~Soundboard~~: descartado, Discord ya tiene uno
 - [ ] Música con cola (por definir si va acá o en un bot aparte)
 
 ## 8. Diversión
 - [x] Trivia, ahorcado, gato e impostor
-- [x] `/nsfw`: verdad o reto, yo nunca nunca y quién es más probable, con cartas propias y nivel +18 en canales con restricción de edad
+- [x] `/nsfw`: verdad o reto, yo nunca nunca, quién es más probable, qué prefieres, ruleta de castigos y confesiones anónimas, con cartas propias y nivel +18 en canales con restricción de edad
 - [x] `/hitster` por equipos en un canal de voz, con los mazos de hitster.juakoo.xyz
 - [x] `/ranking-hitster`: victorias y aciertos
 - [x] Citas del servidor
-- [ ] Adivina la canción, memes y roast con estadísticas
+- ~~Adivina la canción~~: descartado, Hitster ya lo cubre
+- [ ] Memes y roast: van con la IA (sprint 9)
 
 ## 9. IA
 - [ ] Chat al mencionar al bot
@@ -71,7 +72,7 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 - [x] Recordatorios, que se pueden repetir
 - [x] Mensajes programados que se repiten
 - [x] Clima, dólar, UF, euro y UTM
-- [ ] Eventos
+- ~~Eventos~~: descartado, Discord ya tiene eventos programados
 - [ ] Traductor (el servidor ya tiene uno)
 
 ## 11. Panel web

@@ -1,16 +1,18 @@
 import {
-  ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, SlashCommandBuilder, StringSelectMenuBuilder,
+  ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, LabelBuilder, ModalBuilder, SlashCommandBuilder,
+  StringSelectMenuBuilder, TextInputBuilder, TextInputStyle,
 } from 'discord.js';
-import { COLOR } from '../../nucleo/mensajeria.js';
+import { COLOR, enviarACanal, permisosFaltantes } from '../../nucleo/mensajeria.js';
 import { alternarJugador, conPartida, crearPartidas, manda } from '../../nucleo/partidas.js';
-import { actualizar, avisoPrivado } from '../../nucleo/respuestas.js';
+import { abrirRespuesta, actualizar, avisoPrivado } from '../../nucleo/respuestas.js';
 import { barajar, plural, unico } from '../../nucleo/util.js';
 import { almacen, carta, esMas18 } from './cartas.js';
 import { NIVELES, TIPOS } from './mazo.js';
 
 const MINIMO = 2;
 const MAXIMO = 20;
-const RONDA = ['turno', 'nunca', 'probable'];
+const RONDA = ['turno', 'nunca', 'probable', 'prefiere', 'ruleta'];
+const DESCRIPCION = 'Verdad o reto, yo nunca nunca, quién es más probable, qué prefieres y ruleta de castigos';
 export const partidas = crearPartidas();
 
 const m = (id) => `<@${id}>`;
@@ -27,7 +29,7 @@ function sacar(p, ctx, tipo) {
 function sala(p) {
   return {
     embeds: [new EmbedBuilder().setColor(COLOR).setTitle(`NSFW: ${NIVELES[p.nivel]}`).setDescription([
-      'Verdad o reto, yo nunca nunca y quién es más probable, por turnos.', 'Puedes pasar cualquier carta y salirte cuando quieras.', '',
+      `${DESCRIPCION}, por turnos.`, 'Puedes pasar cualquier carta y salirte cuando quieras.', '',
       `**Juegan (${p.jugadores.size}, mínimo ${MINIMO}):**`, [...p.jugadores.keys()].map(m).join('\n') || 'nadie',
     ].join('\n'))],
     components: [fila(boton(p, 'unir', 'Unirme o salir', ButtonStyle.Success), boton(p, 'empezar', 'Empezar', ButtonStyle.Primary), boton(p, 'fin', 'Cancelar'))],
@@ -36,7 +38,7 @@ function sala(p) {
 }
 
 /** Pie común: entrar o salir a mitad de partida y terminar. */
-const pie = (p) => fila(boton(p, 'unir', 'Unirme o salir'), boton(p, 'fin', 'Terminar', ButtonStyle.Danger));
+const pie = (p) => fila(boton(p, 'unir', 'Unirme o salir'), boton(p, 'confesar', 'Confesar'), boton(p, 'fin', 'Terminar', ButtonStyle.Danger));
 
 function vista(p) {
   const c = p.carta;
@@ -48,10 +50,20 @@ function vista(p) {
       embed.setDescription(`${m(c.quien)}, ¿verdad o reto?`);
       return { ...base, components: [fila(boton(p, 'verdad', 'Verdad', ButtonStyle.Primary), boton(p, 'reto', 'Reto', ButtonStyle.Danger), boton(p, 'paso', 'Paso')), pie(p)] };
     }
-    embed.setDescription(`${m(c.quien)}: ${c.texto}`);
+    embed.setDescription(`${c.tipo === 'castigo' ? `La ruleta eligió a ${m(c.quien)}` : m(c.quien)}: ${c.texto}`);
     return { ...base, components: [fila(siguiente, boton(p, 'paso', 'Paso')), pie(p)] };
   }
   const votos = `**Respondieron:** ${c.votos.size} de ${p.jugadores.size}`;
+  if (c.modo === 'prefiere') {
+    const [a, b] = c.texto.split('|').map((x) => x.trim());
+    if (c.lista) {
+      const n = (v) => [...c.votos.values()].filter((x) => x === v).length;
+      embed.setDescription(`**${a}:** ${n('a')}\n**${b}:** ${n('b')}`);
+      return { ...base, components: [fila(siguiente), pie(p)] };
+    }
+    embed.setDescription(`${a}\n**o**\n${b}\n\n${votos}`);
+    return { ...base, components: [fila(boton(p, 'a', a.slice(0, 80), ButtonStyle.Primary), boton(p, 'b', b.slice(0, 80), ButtonStyle.Primary), boton(p, 'paso', 'Paso'), boton(p, 'cerrar', 'Ver resultado')), pie(p)] };
+  }
   if (c.modo === 'nunca') {
     if (c.lista) {
       const si = [...c.votos.values()].filter((v) => v === 'si').length;
@@ -100,6 +112,8 @@ function nuevaCarta(p, ctx) {
     const quien = p.fila.shift();
     p.fila.push(quien);
     p.carta = { modo, quien };
+  } else if (modo === 'ruleta') {
+    p.carta = { modo: 'turno', tipo: 'castigo', quien: barajar([...p.jugadores.keys()])[0], texto: sacar(p, ctx, 'castigo') };
   } else p.carta = { modo, tipo: modo, texto: sacar(p, ctx, modo), votos: new Map() };
 }
 
@@ -183,11 +197,33 @@ const componentes = {
   verdad: elegirTurno('verdad'),
   reto: elegirTurno('reto'),
   si: jugada((i, p) => votar(i, p, 'si')),
+  a: jugada((i, p) => votar(i, p, 'a')),
+  b: jugada((i, p) => votar(i, p, 'b')),
   no: jugada((i, p) => votar(i, p, 'no')),
   votar: jugada((i, p) => (p.jugadores.has(i.values[0]) ? votar(i, p, i.values[0]) : avisoPrivado(i, 'Esa persona ya no está jugando.'))),
   paso: jugada((i, p, ctx) => {
     if (p.carta.modo !== 'turno') return votar(i, p, 'paso');
     return p.carta.quien === i.user.id ? avanzar(i, p, ctx) : avisoPrivado(i, 'No es tu turno.');
+  }),
+  confesar: conPartida(partidas, (i, p) => {
+    if (!p.jugadores.has(i.user.id)) return avisoPrivado(i, 'No estás jugando. Presiona **Unirme o salir**.');
+    return i.showModal(new ModalBuilder().setCustomId(`nsfw:confesion:${p.id}`).setTitle('Confesión anónima').addLabelComponents(
+      new LabelBuilder().setLabel('Tu confesión').setDescription('Sale sin tu nombre, pero el staff puede ver quién la mandó')
+        .setTextInputComponent(new TextInputBuilder().setCustomId('texto').setStyle(TextInputStyle.Paragraph).setMaxLength(500).setRequired(true)),
+    ));
+  }),
+  confesion: conPartida(partidas, async (i, p, _, ctx) => {
+    if (!p.jugadores.has(i.user.id)) return avisoPrivado(i, 'No estás jugando.');
+    if (!permitido(i, p)) return avisoPrivado(i, 'Este canal ya no tiene restricción de edad.');
+    const texto = i.fields.getTextInputValue('texto').trim();
+    if (!texto) return avisoPrivado(i, 'La confesión está vacía.');
+    const faltan = permisosFaltantes(i.channel, i.guild.members.me, { embed: true });
+    if (faltan.length) return avisoPrivado(i, `Me faltan permisos aquí: ${faltan.join(', ')}.`);
+    const responder = await abrirRespuesta(i);
+    // Va como mensaje aparte y no como respuesta, para que no quede ligada a quien la mandó.
+    await enviarACanal(i.channel, { embed: true, titulo: 'Confesión anónima', texto });
+    await responder('Confesión enviada.');
+    return ctx.bitacora('Confesión anónima', `${i.user} en ${i.channel}:\n${texto}`);
   }),
   cerrar: jugada((i, p) => {
     if (!p.carta.votos || p.carta.lista) return avisoPrivado(i, 'La votación ya se cerró.');
@@ -204,7 +240,7 @@ const componentes = {
 
 const comando = {
   nivel: 'todos',
-  datos: new SlashCommandBuilder().setName('nsfw').setDescription('Verdad o reto, yo nunca nunca y quién es más probable')
+  datos: new SlashCommandBuilder().setName('nsfw').setDescription(DESCRIPCION)
     .addStringOption((o) => o.setName('nivel').setDescription('El +18 funciona solo en canales con restricción de edad').setRequired(true)
       .addChoices(...Object.entries(NIVELES).map(([value, name]) => ({ name, value })))),
   async ejecutar(i, ctx) {
@@ -224,7 +260,7 @@ const comando = {
 export default {
   id: 'nsfw',
   nombre: 'NSFW',
-  descripcion: 'Verdad o reto, yo nunca nunca y quién es más probable, con cartas propias',
+  descripcion: `${DESCRIPCION}, con cartas propias y confesiones anónimas`,
   comandos: [comando, carta],
   componentes,
   tareas: [{ nombre: 'partidas abandonadas', cada: 600_000, ejecutar: () => partidas.limpiar() }],

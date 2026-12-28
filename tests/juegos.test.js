@@ -197,7 +197,7 @@ test('/nsfw: muchas rondas no se caen ni repiten cartas antes de tiempo', async 
   const vistas = [];
   for (let n = 0; n < 36; n++) {
     const c = partida.carta;
-    if (c.modo === 'turno') await p(g.find((q) => q.id === c.quien), 'verdad');
+    if (c.modo === 'turno') { if (!c.tipo) await p(g.find((q) => q.id === c.quien), 'verdad'); }
     else { await p(g[0], 'paso'); await p(g[1], 'cerrar'); }
     vistas.push(`${c.tipo}:${c.texto}`);
     assert.equal(vistas.length, new Set(vistas).size);
@@ -206,11 +206,41 @@ test('/nsfw: muchas rondas no se caen ni repiten cartas antes de tiempo', async 
   partidas.borrar(partida.id);
 });
 
+test('/nsfw: qué prefieres, ruleta de castigos y confesiones', async () => {
+  const { e, g, p, ultimo, partida } = await previa();
+  await p(g[0], 'empezar');
+  for (const modo of ['turno', 'nunca', 'probable']) {
+    assert.equal(partida.carta.modo, modo);
+    if (modo === 'turno') await p(g.find((q) => q.id === partida.carta.quien), 'paso');
+    else { await p(g[0], 'paso'); await p(g[1], 'cerrar'); await p(g[1], 'siguiente'); }
+  }
+  assert.equal(partida.carta.modo, 'prefiere');
+  await p(g[0], 'a'); await p(g[1], 'b'); await p(g[2], 'a');
+  assert.match(tarjeta(ultimo()).description, /:\*\* 2\n.*:\*\* 1$/);
+  await p(g[0], 'siguiente');
+
+  assert.equal(partida.carta.tipo, 'castigo');
+  assert.match(tarjeta(ultimo()).description, /La ruleta eligió a <@\d>/);
+  const castigado = g.find((q) => q.id === partida.carta.quien);
+  assert.match(texto(await p(g.find((q) => q !== castigado), 'paso')), /No es tu turno/);
+
+  assert.match(texto(await p(e.miembro('9'), 'confesar')), /No estás jugando/);
+  assert.match(json((await p(g[1], 'confesar'))[0].components[0]).description, /staff puede ver/);
+  const antes = e.general.enviados.length;
+  await e.modal(g[1], `nsfw:confesion:${partida.id}`, { texto: 'me comí el queque' });
+  const confesion = e.general.enviados[antes];
+  assert.equal(tarjeta(confesion).title, 'Confesión anónima');
+  assert.doesNotMatch(JSON.stringify(tarjeta(confesion)), /<@2>/);
+  assert.match(e.bitacora.at(-1)[1], /<@2>/);
+  partidas.borrar(partida.id);
+});
+
 test('/carta: propias, con nivel +18 protegido', async () => {
   const e = crearEscena();
   const [a, b] = ['1', '2'].map((x) => e.miembro(x));
   const s = e.miembro('3', { suyos: ['staff'] });
   assert.match(texto(await e.comando(a, 'carta agregar', { tipo: 'verdad', nivel: 'mas18', texto: 'x' })), /restricción/);
+  assert.match(texto(await e.comando(a, 'carta agregar', { tipo: 'prefiere', nivel: 'tranqui', texto: 'solo una' })), /separadas por \|/);
   await e.comando(a, 'carta agregar', { tipo: 'verdad', nivel: 'tranqui', texto: 'propia' });
   const canal = e.canal('adulto', { nsfw: true });
   await e.comando(a, 'carta agregar', { tipo: 'verdad', nivel: 'mas18', texto: 'hot' }, { canal });

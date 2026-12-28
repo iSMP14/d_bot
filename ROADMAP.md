@@ -99,9 +99,8 @@ Un sprint está terminado cuando:
 - [x] Citas del servidor
 - [x] `/programar` y `/editar`
 - [x] Mensajes con imágenes en `/enviar` (en `/programar` no: los enlaces de Discord vencen)
-- [ ] Eventos
-- [ ] Adivina la canción y soundboard: se pueden hacer con la misma conexión de voz de Hitster
-- [ ] Memes y roast
+- ~~Eventos, soundboard y adivina la canción~~: descartados el 28-12-2026. Discord ya tiene eventos y soundboard, y Hitster cubre lo otro
+- Memes y roast: pasan al sprint 9, con IA
 - [ ] Traductor: el servidor ya tiene uno, ver si vale la pena
 
 **Por decidir:** si la música va en este bot o sigue en Juakoo Music.
@@ -114,7 +113,8 @@ Un solo juego que mezcla tres modos y va rotando por turnos.
 - [x] Yo nunca nunca, con ranking al final
 - [x] ¿Quién es más probable que...?, con votación secreta
 - [x] Cartas propias del grupo con `/carta`: agregar, listar y borrar
-- [ ] Después: confesiones anónimas, ¿qué prefieres? y ruleta de castigos
+- [x] ¿Qué prefieres? y ruleta de castigos, en la misma rotación
+- [x] Confesiones anónimas con el botón **Confesar**
 
 **Reglas:**
 - El nivel +18 funciona solo en canales con restricción de edad; el bot lo revisa al partir y en cada carta
@@ -138,6 +138,7 @@ Un solo juego que mezcla tres modos y va rotando por turnos.
 ## Sprint 9: IA
 - [ ] Chat al mencionar al bot
 - [ ] `/resumen` de un canal
+- [ ] `/roast` y memes
 - [ ] Límite de uso por persona y tope de gasto mensual
 
 **Hace falta:** una clave de API, que es de pago, y el Message Content Intent del sprint 5. Avisar en el servidor que los mensajes de esos canales se envían a un servicio externo.

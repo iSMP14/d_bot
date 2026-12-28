@@ -1,5 +1,8 @@
 // Cartas incluidas. Sin fotos, sin retos peligrosos, sin meter a gente que no está jugando y sin contenido explícito.
-export const TIPOS = { verdad: 'Verdad', reto: 'Reto', nunca: 'Yo nunca nunca', probable: '¿Quién es más probable que...?' };
+export const TIPOS = {
+  verdad: 'Verdad', reto: 'Reto', nunca: 'Yo nunca nunca', probable: '¿Quién es más probable que...?',
+  prefiere: '¿Qué prefieres?', castigo: 'Ruleta de castigos',
+};
 export const NIVELES = { tranqui: 'Tranqui', picante: 'Picante', mas18: '+18' };
 
 export default {
@@ -80,6 +83,54 @@ export default {
     mas18: [
       'tenga la historia más hot que no ha contado', 'haga un trío', 'tenga un cajón con juguetes', 'sextee en horario de trabajo', 'lo haga en un lugar público', 'tenga la lista más larga',
       'mande un mensaje hot al grupo equivocado', 'tenga una fantasía que nos sorprendería a todos', 'proponga algo raro en la primera noche', 'despierte a los vecinos', 'se duerma en el mejor momento', 'abra una cuenta de contenido para adultos',
+    ],
+  },
+  // Las dos opciones van separadas por |.
+  prefiere: {
+    tranqui: [
+      'Volar | Ser invisible', 'No tener internet un mes | No comer completos nunca más', 'Vivir en la playa | Vivir en la montaña',
+      'Saber todos los idiomas | Tocar todos los instrumentos', 'Ser siempre el que llega tarde | Ser siempre el que espera',
+      'Jugar solo en ping 200 | Jugar con un teclado sin la W', 'Viajar al pasado | Viajar al futuro', 'Tener un dragón | Ser un dragón',
+      'Leer mentes | Ver el futuro', 'Perder el celular | Perder la billetera', 'Verano todo el año | Invierno todo el año',
+      'Que tu historial de búsqueda sea público | Que tus audios sean públicos',
+    ],
+    picante: [
+      'Que tu ex lea tus chats | Que tu mamá lea tus chats', 'Una cita perfecta y nunca más | Diez citas mediocres',
+      'Que te dejen en visto | Que te respondan con "jaja"', 'Besar sin saber besar | Que te besen sin saber besar',
+      'Salir con alguien muy celoso | Salir con alguien que nunca te pesca', 'Una relación a distancia | Vivir juntos al mes',
+      'Que te pillen stalkeando | Pillar a alguien stalkeándote', 'Declararte tú | Esperar que se declaren',
+      'Primera cita en el cine | Primera cita en un carrete', 'Leer los mensajes de tu pareja | Que tu pareja lea los tuyos',
+      'Volver con tu ex | Quedarte soltero un año', 'Que tu crush vea tu peor foto | Que escuche tu peor audio',
+    ],
+    mas18: [
+      'Luz prendida | Luz apagada', 'Mañanero | Trasnoche', 'Hablar mucho | Silencio total', 'Lento y romántico | Rápido y salvaje',
+      'Solo besos por un mes | Nada de besos por un mes', 'Hacerlo en la playa | Hacerlo en un auto', 'Dominar | Que te dominen',
+      'Amigos con ventaja | Una sola noche con un desconocido', 'Que te escuchen los vecinos | Que te escuchen tus papás',
+      'Contarle todo a tus amigos | No contarle nada a nadie', 'Un trío | Nunca uno', 'Con música | Sin música',
+    ],
+  },
+  // Castigos chicos: se cumplen en el chat o en la llamada y siempre se pueden pasar.
+  castigo: {
+    tranqui: [
+      'Cambia tu apodo en el servidor por el que elija el grupo hasta que termine la partida.', 'Escribe solo con mayúsculas hasta tu próximo turno.',
+      'Habla en tercera persona hasta tu próximo turno.', 'Termina cada mensaje con "uwu" hasta que termine la ronda.',
+      'Cuenta tu momento más vergonzoso del colegio.', 'Manda al chat el último sticker o emoji que usaste.', 'Di tres cosas buenas de quien juega a tu derecha en la lista.',
+      'Canta el cumpleaños feliz con la voz más grave que puedas.', 'Escribe un poema de cuatro líneas sobre el servidor.',
+      'Imita a un locutor de radio presentando al siguiente que juega.', 'Habla solo con preguntas hasta tu próximo turno.', 'Haz tu mejor risa malvada.',
+    ],
+    picante: [
+      'Dile a alguien del grupo qué es lo que más te gusta de su voz.', 'Lee en voz alta la última conversación que tuviste con tu crush (solo una línea).',
+      'Cuenta la última vez que te gustó alguien.', 'Ponle nota del 1 al 7 a tu última cita.', 'Escribe tu mejor frase para jotear y dísela a quien elija el grupo.',
+      'Cuéntale al grupo cuál es tu tipo, con detalles.', 'Di el nombre de tu primer crush.', 'Muestra el último emoji que le mandaste a alguien que te gusta.',
+      'Describe tu primera cita como si fuera una película de terror.', 'Responde con la verdad: ¿a quién le escribiste último anoche?',
+      'Haz una declaración de amor dramática al objeto que tengas más cerca.', 'Di qué apodo cariñoso odias.',
+    ],
+    mas18: [
+      'Cuenta tu peor experiencia en la cama, sin nombres.', 'Di tu fantasía en cinco palabras.', 'Describe tu última vez con un solo emoji y explícalo.',
+      'Di en qué lugar raro te gustaría hacerlo.', 'Lee el último mensaje que te mandaron con voz de película para adultos.',
+      'Ponle nota a tu última noche, con justificación.', 'Di qué es lo más atrevido que has buscado en internet.', 'Cuenta qué te pone nervioso en la intimidad.',
+      'Di cuál es tu parte favorita del cuerpo de otra persona.', 'Describe tu ropa interior de hoy como si fuera un producto de lujo.',
+      'Responde con la verdad la pregunta +18 que elija el grupo.', 'Haz tu mejor imitación de una escena de película romántica.',
     ],
   },
 };

@@ -44,7 +44,7 @@ Lo que está listo y lo que falta: [FUNCIONES.md](FUNCIONES.md) y [ROADMAP.md](R
 
 | Comando | Qué hace |
 |---|---|
-| `/nsfw` | Verdad o reto, yo nunca nunca y quién es más probable. Tranqui, picante o +18 |
+| `/nsfw` | Verdad o reto, yo nunca nunca, quién es más probable, qué prefieres y ruleta de castigos, con confesiones anónimas. Tranqui, picante o +18 |
 | `/carta` | Agrega, muestra o borra cartas propias para `/nsfw` |
 | `/hitster` | Suena una canción en el canal de voz y dos equipos adivinan el año. Al empezar, nadie se cambia de equipo, y la victoria cuenta desde 3 canciones jugadas |
 | `/ranking-hitster` | Victorias y aciertos de cada persona en Hitster |
@@ -161,6 +161,7 @@ El link de invitación ya los pide. Si falta uno, el comando dice cuál.
 - El bot solo reparte roles sin permisos de moderación.
 - El automod es el de Discord: no se aplica a quienes administran el servidor.
 - El nivel +18 de `/nsfw` funciona solo en canales con restricción de edad.
+- Las confesiones de `/nsfw` salen sin nombre, pero quién la mandó queda en el canal de registros. El formulario lo avisa antes de enviar.
 - Las monedas son de juego: no se compran ni se cambian por dinero.
 
 </details>
