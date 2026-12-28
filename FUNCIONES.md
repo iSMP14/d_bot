@@ -17,7 +17,7 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 - [x] `/enviar` a uno o varios canales, como texto o tarjeta
 - [x] `/programar` mensajes de texto
 - [x] `/editar` un mensaje ya enviado
-- [ ] Mensajes con imágenes
+- [x] Mensajes con imágenes en `/enviar` (en `/programar` no: los enlaces de Discord vencen)
 
 ## 2. Moderación
 - [x] Ban, kick, timeout y borrado masivo

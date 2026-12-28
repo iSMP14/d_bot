@@ -67,7 +67,7 @@ Lo que está listo y lo que falta: [FUNCIONES.md](FUNCIONES.md) y [ROADMAP.md](R
 
 | Comando | Qué hace |
 |---|---|
-| `/enviar` | Envía un texto o una tarjeta a uno o varios canales (hasta 10) |
+| `/enviar` | Envía un texto o una tarjeta a uno o varios canales (hasta 10), con imágenes o archivos |
 | `/programar` `/editar` | Programa un mensaje (una vez o repetido), o edita uno que ya mandó el bot |
 | `/sorteo` | Crea, termina o repite un sorteo |
 | `/advertir` `/historial` | Deja una advertencia y muestra las sanciones de una persona |
@@ -140,7 +140,7 @@ El link de invitación ya los pide. Si falta uno, el comando dice cuál.
 
 | Módulo | Permisos |
 |---|---|
-| Todos | Ver canal, Enviar mensajes, Insertar enlaces, Leer el historial |
+| Todos | Ver canal, Enviar mensajes, Insertar enlaces, Adjuntar archivos, Leer el historial |
 | Mensajes, si se usa @everyone | Mencionar a todos |
 | Moderación | Expulsar, Banear, Aislar temporalmente, Gestionar mensajes |
 | Roles, niveles y tienda | Gestionar roles |

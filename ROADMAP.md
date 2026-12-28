@@ -98,7 +98,7 @@ Un sprint está terminado cuando:
 - [x] `/ranking-hitster`
 - [x] Citas del servidor
 - [x] `/programar` y `/editar`
-- [ ] Mensajes con imágenes
+- [x] Mensajes con imágenes en `/enviar` (en `/programar` no: los enlaces de Discord vencen)
 - [ ] Eventos
 - [ ] Adivina la canción y soundboard: se pueden hacer con la misma conexión de voz de Hitster
 - [ ] Memes y roast

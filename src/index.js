@@ -14,7 +14,7 @@ import { modulos } from './modulos/index.js';
 
 // Lo mínimo para los módulos actuales. Se amplía cuando un módulo nuevo lo necesite.
 const PERMISOS_INVITACION = PermissionsBitField.resolve([
-  P.ViewChannel, P.SendMessages, P.SendMessagesInThreads, P.EmbedLinks, P.ReadMessageHistory, P.MentionEveryone,
+  P.ViewChannel, P.SendMessages, P.SendMessagesInThreads, P.EmbedLinks, P.AttachFiles, P.ReadMessageHistory, P.MentionEveryone,
   P.KickMembers, P.BanMembers, P.ModerateMembers, P.ManageMessages, P.ManageRoles,
   P.SendPolls, P.CreatePrivateThreads, P.ManageThreads,
   P.Connect, P.Speak, P.ManageChannels, P.MoveMembers, P.ManageGuild,

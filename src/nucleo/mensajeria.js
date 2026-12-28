@@ -4,13 +4,14 @@ export const COLOR = 0x5865f2;
 export const LIMITE_TEXTO = 2000;
 
 /** Permisos que faltan para escribir en un canal (o hilo). */
-export function permisosFaltantes(canal, quien, { embed = false } = {}) {
+export function permisosFaltantes(canal, quien, { embed = false, archivos = false } = {}) {
   const requeridos = [
     [P.ViewChannel, 'Ver canal'],
     canal.isThread?.()
       ? [P.SendMessagesInThreads, 'Enviar mensajes en hilos']
       : [P.SendMessages, 'Enviar mensajes'],
     ...(embed ? [[P.EmbedLinks, 'Insertar enlaces']] : []),
+    ...(archivos ? [[P.AttachFiles, 'Adjuntar archivos']] : []),
   ];
   const permisos = canal.permissionsFor(quien);
   return requeridos.filter(([bit]) => !permisos?.has(bit)).map(([, nombre]) => nombre);
@@ -21,15 +22,20 @@ export function permisosFaltantes(canal, quien, { embed = false } = {}) {
  * Por defecto solo se avisa a usuarios mencionados: @everyone y roles requieren `mencionesMasivas`.
  */
 export async function enviarACanal(canal, {
-  texto, titulo, embed = false, mencionesMasivas = false, miniatura, aviso, components,
+  texto, titulo, embed = false, mencionesMasivas = false, miniatura, aviso, components, archivos = [],
 }) {
   const allowedMentions = { parse: mencionesMasivas ? ['users', 'roles', 'everyone'] : ['users'] };
-  if (!embed) return canal.send({ content: texto, allowedMentions, components });
-  const tarjeta = new EmbedBuilder().setColor(COLOR).setDescription(texto);
+  // Discord los descarga de nuevo en cada envío; el nombre se limpia para poder usarlo en attachment://.
+  const files = archivos.map((a, n) => ({ attachment: a.url, name: `${n + 1}-${a.name.replace(/[^\w.-]/g, '_')}` }));
+  if (!embed) return canal.send({ content: texto || undefined, allowedMentions, components, files });
+  const tarjeta = new EmbedBuilder().setColor(COLOR);
+  if (texto) tarjeta.setDescription(texto);
   if (titulo) tarjeta.setTitle(titulo);
   if (miniatura) tarjeta.setThumbnail(miniatura);
+  const imagen = archivos.findIndex((a) => a.contentType?.startsWith('image/'));
+  if (imagen >= 0) tarjeta.setImage(`attachment://${files[imagen].name}`);
   // Las menciones dentro de una tarjeta no notifican: `aviso` va fuera de ella.
-  return canal.send({ content: aviso, embeds: [tarjeta], allowedMentions, components });
+  return canal.send({ content: aviso, embeds: [tarjeta], allowedMentions, components, files });
 }
 
 /** Deja constancia en el canal de registros, si está configurado. Nunca lanza. */

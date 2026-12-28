@@ -66,13 +66,15 @@ function canal(id, { persona = ESCRIBIR, bot = ESCRIBIR, falla = false } = {}) {
   };
 }
 
-function envio(canales, { formato = 'texto', texto = 'hola', titulo = '', ...extra } = {}) {
+function envio(canales, { formato = 'texto', texto = 'hola', titulo = '', archivos = [], ...extra } = {}) {
   const mapa = new Collection(canales.map((c) => [c.id, c]));
   return interaccion('modal', {
     customId: `mensajes:enviar:${formato}`,
     permisos: [P.ManageGuild],
     guild: { members: { me: { id: 'bot' } }, channels: { fetch: async (id) => mapa.get(id) } },
-    fields: { getTextInputValue: (k) => ({ texto, titulo })[k], getSelectedChannels: () => mapa },
+    fields: { getTextInputValue: (k) => ({ texto, titulo })[k], getSelectedChannels: () => mapa,
+      getUploadedFiles: () => (archivos.length ? new Collection(archivos.map((a, n) => [String(n), a])) : null),
+    },
     ...extra,
   });
 }
@@ -107,8 +109,8 @@ test('los comandos y formularios cumplen el formato de Discord', () => {
     assert.ok(largo < 8000, `/${c.name} mide ${largo}`);
     assert.match(c.name, /^[\p{Ll}\d_-]{1,32}$/u);
   }
-  assert.equal(formulario('texto', { id: GUILD, type: ChannelType.GuildText }).toJSON().components.length, 2);
-  assert.equal(formulario('tarjeta', null).toJSON().components.length, 3);
+  assert.equal(formulario('texto', { id: GUILD, type: ChannelType.GuildText }).toJSON().components.length, 3);
+  assert.equal(formulario('tarjeta', null).toJSON().components.length, 4);
 });
 
 test('publica los comandos solo cuando cambian', async () => {
@@ -191,6 +193,22 @@ test('solo menciona a todos quien tiene ese permiso', async () => {
   assert.deepEqual(normal.enviados[0].allowedMentions.parse, ['users']);
   assert.ok(masivo.enviados[0].allowedMentions.parse.includes('everyone'));
   assert.equal(masivo.enviados[0].embeds[0].toJSON().title, 'Aviso');
+});
+
+test('envía imágenes y pide permiso para adjuntar', async () => {
+  const { despachar } = preparar();
+  const foto = { url: 'https://cdn.discordapp.com/x.png', name: 'mi foto.png', contentType: 'image/png' };
+  const a = canal('1', { persona: [...ESCRIBIR, P.AttachFiles], bot: [...ESCRIBIR, P.AttachFiles] });
+  const sinAdjuntar = canal('2', { persona: [...ESCRIBIR, P.AttachFiles] });
+  const i = envio([a, sinAdjuntar], { formato: 'tarjeta', texto: '', archivos: [foto] });
+  await despachar(i);
+  assert.equal(a.enviados[0].files[0].name, '1-mi_foto.png');
+  assert.equal(a.enviados[0].embeds[0].toJSON().image.url, 'attachment://1-mi_foto.png');
+  assert.match(i.respuestas[0].content, /<#2>: me falta Adjuntar archivos/);
+
+  const vacio = envio([a], { texto: '' });
+  await despachar(vacio);
+  assert.match(vacio.respuestas[0].content, /vacío/);
 });
 
 test('un error devuelve un código y no bota el bot', async () => {

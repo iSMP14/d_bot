@@ -1,10 +1,11 @@
 import {
-  ChannelSelectMenuBuilder, ChannelType, LabelBuilder, MessageFlags, ModalBuilder,
+  ChannelSelectMenuBuilder, ChannelType, FileUploadBuilder, LabelBuilder, MessageFlags, ModalBuilder,
   PermissionFlagsBits, SlashCommandBuilder, TextInputBuilder, TextInputStyle,
 } from 'discord.js';
 import { enviarACanal, LIMITE_TEXTO, permisosFaltantes } from '../../nucleo/mensajeria.js';
 
 const MAX_CANALES = 10;
+const MAX_ARCHIVOS = 10;
 const TIPOS = [
   ChannelType.GuildText, ChannelType.GuildAnnouncement,
   ChannelType.PublicThread, ChannelType.PrivateThread, ChannelType.AnnouncementThread,
@@ -25,10 +26,15 @@ export function formulario(formato, canalActual) {
       new TextInputBuilder().setCustomId('titulo').setStyle(TextInputStyle.Short).setMaxLength(256).setRequired(false),
     ));
   }
-  return modal.addLabelComponents(new LabelBuilder().setLabel('Mensaje').setTextInputComponent(
-    new TextInputBuilder().setCustomId('texto').setStyle(TextInputStyle.Paragraph)
-      .setMaxLength(formato === 'tarjeta' ? 4000 : LIMITE_TEXTO).setRequired(true),
-  ));
+  return modal.addLabelComponents(
+    new LabelBuilder().setLabel('Mensaje').setDescription('Opcional si adjuntas algo').setTextInputComponent(
+      new TextInputBuilder().setCustomId('texto').setStyle(TextInputStyle.Paragraph)
+        .setMaxLength(formato === 'tarjeta' ? 4000 : LIMITE_TEXTO).setRequired(false),
+    ),
+    new LabelBuilder().setLabel('Imágenes o archivos')
+      .setDescription(formato === 'tarjeta' ? 'Opcional. La primera imagen va dentro de la tarjeta' : 'Opcional')
+      .setFileUploadComponent(new FileUploadBuilder().setCustomId('archivos').setMaxValues(MAX_ARCHIVOS).setRequired(false)),
+  );
 }
 
 export default {
@@ -52,7 +58,12 @@ export const recibirEnvio = {
     const embed = formato === 'tarjeta';
     const texto = i.fields.getTextInputValue('texto').trim();
     const titulo = embed ? i.fields.getTextInputValue('titulo').trim() : '';
-    if (!texto) return i.editReply({ content: 'El mensaje está vacío.' });
+    const archivos = [...(i.fields.getUploadedFiles('archivos')?.values() ?? [])];
+    if (!texto && !archivos.length) return i.editReply({ content: 'El mensaje está vacío.' });
+    const conArchivos = archivos.length > 0;
+    if (embed && !texto && !titulo && !archivos.some((a) => a.contentType?.startsWith('image/'))) {
+      return i.editReply({ content: 'Una tarjeta necesita texto, título o una imagen.' });
+    }
 
     const lineas = [];
     const enviados = [];
@@ -60,13 +71,13 @@ export const recibirEnvio = {
       try {
         const canal = await i.guild.channels.fetch(id);
         // Nadie puede usar el bot para escribir donde no podría escribir por su cuenta.
-        const tuyos = permisosFaltantes(canal, i.member, { embed: false });
-        const mios = permisosFaltantes(canal, i.guild.members.me, { embed });
+        const tuyos = permisosFaltantes(canal, i.member, { archivos: conArchivos });
+        const mios = permisosFaltantes(canal, i.guild.members.me, { embed, archivos: conArchivos });
         if (tuyos.length) lineas.push(`<#${id}>: no puedes escribir ahí.`);
         else if (mios.length) lineas.push(`<#${id}>: me falta ${mios.join(', ')}.`);
         else {
           const mencionesMasivas = canal.permissionsFor(i.member).has(PermissionFlagsBits.MentionEveryone);
-          const mensaje = await enviarACanal(canal, { texto, titulo, embed, mencionesMasivas });
+          const mensaje = await enviarACanal(canal, { texto, titulo, embed, mencionesMasivas, archivos });
           enviados.push(`<#${id}>`);
           lineas.push(`<#${id}>: [enviado](${mensaje.url})`);
         }
@@ -77,7 +88,7 @@ export const recibirEnvio = {
     }
     await i.editReply({ content: lineas.join('\n') });
     if (enviados.length) {
-      await ctx.bitacora('Mensaje enviado', `<@${i.user.id}> escribió en ${enviados.join(', ')}:\n${texto}`);
+      await ctx.bitacora('Mensaje enviado', `<@${i.user.id}> escribió en ${enviados.join(', ')}:\n${texto}${conArchivos ? `\n📎 ${archivos.map((a) => a.name).join(', ')}` : ''}`);
     }
   },
 };
