@@ -27,9 +27,10 @@
 | **Tickets** | Hilos privados para pedir ayuda al staff |
 | **Cumpleaños y destacados** | Saludo a las 9:00 y mensajes que juntan 3 ⭐ |
 | **Gaming y salas de voz** | Buscar gente, equipos, torneos y canales de voz que se crean solos |
+| **TTS** | Lee en voz alta el chat a quienes están en la llamada |
 | **Niveles y economía** | Experiencia por chat y voz, monedas de juego, tienda y duelos |
 | **Juegos** | `/hitster`, `/nsfw`, trivia, ahorcado, gato, impostor y citas del servidor |
-| **Utilidades** | Recordatorios, clima, dólar, UF y estado del servidor de Minecraft |
+| **Utilidades** | Recordatorios que se pueden repetir, clima, dólar, UF y estado del servidor de Minecraft |
 
 Cada módulo se puede apagar con `/config ver`. El bot funciona en un solo servidor y no necesita permiso de Administrador.
 
@@ -57,7 +58,8 @@ Lo que está listo y lo que falta: [FUNCIONES.md](FUNCIONES.md) y [ROADMAP.md](R
 | `/saldo` `/diario` `/pagar` `/ricos` | Monedas de juego |
 | `/tienda` `/apostar` `/duelo` | En qué gastarlas |
 | `/encuesta` `/sugerir` `/cumple` | Participación |
-| `/recordar` | Te escribe por mensaje directo a la hora que elijas |
+| `/recordar` | Te escribe por mensaje directo a la hora que elijas, una vez o cada tanto (`repetir: 1d`) |
+| `/tts entrar` `/tts salir` | Lee en voz lo que escriben quienes están en la llamada. Si escribes en el chat del canal de voz donde estás, entra sola sin comando |
 | `/clima` `/indicadores` `/minecraft` | Consultas rápidas |
 | `/ayuda` `/ping` | Ayuda y estado del bot |
 
@@ -66,7 +68,7 @@ Lo que está listo y lo que falta: [FUNCIONES.md](FUNCIONES.md) y [ROADMAP.md](R
 | Comando | Qué hace |
 |---|---|
 | `/enviar` | Envía un texto o una tarjeta a uno o varios canales (hasta 10) |
-| `/programar` `/editar` | Programa un mensaje, o edita uno que ya mandó el bot |
+| `/programar` `/editar` | Programa un mensaje (una vez o repetido), o edita uno que ya mandó el bot |
 | `/sorteo` | Crea, termina o repite un sorteo |
 | `/advertir` `/historial` | Deja una advertencia y muestra las sanciones de una persona |
 | `/timeout` | Silencia de 5 minutos a 27 días, o quita el timeout |
@@ -92,14 +94,14 @@ Lo que está listo y lo que falta: [FUNCIONES.md](FUNCIONES.md) y [ROADMAP.md](R
 
 1. Entra al [Developer Portal](https://discord.com/developers/applications) y crea una aplicación.
 2. En **Bot**, presiona **Reset Token** y guarda el token.
-3. Más abajo, en **Privileged Gateway Intents**, activa **Server Members Intent**. Sin eso el bot no parte.
+3. Más abajo, en **Privileged Gateway Intents**, activa **Server Members Intent** y **Message Content Intent** (este último lo usa el TTS para leer el chat). Sin eso el bot no parte.
 
 > [!CAUTION]
 > El token es la llave del bot. Va solo en `.env` o en Dokploy, nunca en el repo ni en un chat. Si se filtra, haz **Reset Token**.
 
 ### 2. Correrlo en tu PC
 
-Necesitas Node 22.13 o superior.
+Necesitas Node 22.13 o superior, y [ffmpeg](https://ffmpeg.org) en el PATH para el TTS (`winget install Gyan.FFmpeg`).
 
 ```bash
 npm install
@@ -144,7 +146,7 @@ El link de invitación ya los pide. Si falta uno, el comando dice cuál.
 | Encuestas | Crear encuestas |
 | Tickets | Crear hilos privados, Enviar mensajes en hilos, Gestionar hilos |
 | Salas de voz | Conectar, Gestionar canales, Mover miembros |
-| Hitster | Conectar, Hablar |
+| Hitster y TTS | Conectar, Hablar |
 | Automod e invitaciones | Gestionar servidor |
 
 </details>
@@ -177,7 +179,8 @@ No necesita dominio, puertos ni Cloudflare: el bot se conecta hacia Discord. Los
 
 | Qué pasa | Qué revisar |
 |---|---|
-| El bot no parte y el log habla de un intent | Activa **Server Members Intent** en el Developer Portal |
+| El bot no parte y el log habla de un intent | Activa **Server Members Intent** y **Message Content Intent** en el Developer Portal |
+| El TTS entra pero no se escucha | Falta ffmpeg (en Docker viene incluido) o Google no respondió: revisa los logs |
 | "Me faltan permisos en #canal" | Dale esos permisos al rol del bot, y revisa que el canal no los niegue |
 | "Está igual o más arriba que mi rol" | Sube el rol del bot en la lista de roles |
 | "La aplicación no respondió" | El aviso de Discord llegó tarde. Repite el comando y compara `llegada` y `ping` en los logs |

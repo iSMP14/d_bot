@@ -89,6 +89,8 @@ Un sprint está terminado cuando:
 
 ## Sprint 8: utilidades y diversión
 - [x] `/recordar`
+- [x] Recordatorios y mensajes programados que se repiten
+- [x] `/tts`: lee el chat en voz, en reemplazo de TTS Bot
 - [x] `/clima` e `/indicadores`
 - [x] Trivia, ahorcado, gato e impostor
 - [x] `/nsfw` (detalle abajo)
@@ -122,6 +124,7 @@ Un solo juego que mezcla tres modos y va rotando por turnos.
 
 ## Al desplegar los sprints 3 a 8
 **Hay que hacer en Discord:**
+- [ ] Activar **Message Content Intent** en el Developer Portal, antes de desplegar el TTS, o el bot no parte
 - [x] Dar al rol Kuromi Bot estos permisos: crear encuestas, crear hilos privados, enviar mensajes en hilos, gestionar hilos, conectar, hablar, gestionar canales, mover miembros y gestionar servidor
 - [ ] Elegir con `/config canal`: bienvenida, sugerencias, cumpleaños, destacados, crear sala de voz y subidas de nivel. Lo que no tenga canal no publica nada
 - [x] Crear un canal con restricción de edad para `/nsfw` +18 (`#nsfw-18`)
@@ -129,6 +132,7 @@ Un solo juego que mezcla tres modos y va rotando por turnos.
 **Hay que probar en `#kuromi-test`:**
 - [ ] Un comando de cada módulo, con dos personas en los que lo necesitan
 - [ ] `/hitster` completo: que el audio se escuche bien y que el bot salga al terminar
+- [ ] `/tts`: que se escuche, que lea solo a quienes están en la llamada y que salga cuando queda vacío
 - [ ] Las salas de voz y un filtro de `/automod`, que dependen de Discord y no se pueden simular bien
 
 ## Sprint 9: IA

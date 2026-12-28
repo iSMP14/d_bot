@@ -50,6 +50,7 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 
 ## 7. Voz y música
 - [x] Salas de voz temporales
+- [x] TTS: lee el chat en voz a quienes están en la llamada (`/tts`)
 - [ ] Soundboard
 - [ ] Música con cola (por definir si va acá o en un bot aparte)
 
@@ -67,7 +68,8 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 - [ ] Límite de uso por persona
 
 ## 10. Utilidades
-- [x] Recordatorios
+- [x] Recordatorios, que se pueden repetir
+- [x] Mensajes programados que se repiten
 - [x] Clima, dólar, UF, euro y UTM
 - [ ] Eventos
 - [ ] Traductor (el servidor ya tiene uno)

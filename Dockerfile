@@ -1,6 +1,8 @@
 FROM node:24-slim
 ENV NODE_ENV=production DATA_DIR=/app/data
 WORKDIR /app
+# ffmpeg convierte a Opus la voz del TTS.
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY src ./src

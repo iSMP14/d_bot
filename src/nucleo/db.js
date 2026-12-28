@@ -82,6 +82,9 @@ const MIGRACIONES = [
      usuario TEXT PRIMARY KEY, partidas INTEGER NOT NULL DEFAULT 0, ganadas INTEGER NOT NULL DEFAULT 0,
      aciertos INTEGER NOT NULL DEFAULT 0, intentos INTEGER NOT NULL DEFAULT 0
    ) STRICT;`,
+  // cada: minutos entre repeticiones; NULL es una sola vez.
+  `ALTER TABLE recordatorios ADD COLUMN cada INTEGER;
+   ALTER TABLE programados ADD COLUMN cada INTEGER;`,
 ];
 
 export function abrirDb(dir) {

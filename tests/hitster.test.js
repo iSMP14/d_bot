@@ -4,7 +4,7 @@ import { crearEscena, ids, json, tarjeta } from './escena.js';
 import hitster, { vigilar } from '../src/modulos/hitster/index.js';
 import { agregar, armarMazo, cabe, lugares } from '../src/modulos/hitster/reglas.js';
 import { almacen as ranking } from '../src/modulos/hitster/ranking.js';
-import { voz } from '../src/modulos/hitster/voz.js';
+import { voz } from '../src/nucleo/voz.js';
 import { almacen as monedero } from '../src/modulos/economia/monedero.js';
 
 const texto = (r) => r.at(-1).content ?? tarjeta(r.at(-1)).description;

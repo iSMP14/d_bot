@@ -60,6 +60,36 @@ export function leerMomento(texto, ahora = Date.now()) {
   return chileAMs({ anio: manana.getUTCFullYear(), mes: manana.getUTCMonth() + 1, dia: manana.getUTCDate(), hora, minuto });
 }
 
+/** Próxima vez de algo que se repite cada tantos minutos, saltando las que ya pasaron. Los días respetan el horario de verano. */
+export function siguiente(cuando, minutos, ahora = Date.now()) {
+  if (minutos % 1440) return cuando + Math.max(1, Math.ceil((ahora - cuando + 1) / (minutos * 60_000))) * minutos * 60_000;
+  const c = ahoraEnChile(new Date(cuando));
+  const minuto = new Date(cuando).getUTCMinutes();
+  const paso = minutos / 1440;
+  // Salta casi hasta hoy de una vez; el ciclo solo ajusta la última vuelta.
+  let dia = c.dia + Math.max(0, Math.floor((ahora - cuando) / (minutos * 60_000)) - 1) * paso;
+  let ms = cuando;
+  while (ms <= ahora) {
+    dia += paso;
+    ms = chileAMs({ anio: c.anio, mes: c.mes, dia, hora: c.hora, minuto });
+  }
+  return ms;
+}
+
+/** "1d", "7d", "12h"… en minutos, entre 30 minutos y un año. Vacío es null; algo que no se entiende, NaN. */
+export function leerRepeticion(texto) {
+  if (!texto?.trim()) return null;
+  const minutos = leerDuracion(texto);
+  return minutos >= 30 && minutos <= 366 * 1440 ? minutos : NaN;
+}
+
+/** 1440 → "cada 1 día", 90 → "cada 90 min". */
+export function cadaCuanto(minutos) {
+  if (minutos % 1440 === 0) return `cada ${plural(minutos / 1440, 'día', 'días')}`;
+  if (minutos % 60 === 0) return `cada ${minutos / 60} h`;
+  return `cada ${minutos} min`;
+}
+
 export const marca = (ms, estilo = 'R') => `<t:${Math.floor(ms / 1000)}:${estilo}>`;
 export const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 

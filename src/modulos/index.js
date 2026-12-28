@@ -13,11 +13,12 @@ import nsfw from './nsfw/index.js';
 import participacion from './participacion/index.js';
 import proteccion from './proteccion/index.js';
 import tickets from './tickets/index.js';
+import tts from './tts/index.js';
 import utilidades from './utilidades/index.js';
 import voz from './voz/index.js';
 
 // Para sumar un módulo: crea su carpeta y agrégalo acá. El orden es el de /ayuda.
 export const modulos = [
   base, mensajes, moderacion, comunidad, participacion, tickets, cumples, destacados,
-  gaming, voz, proteccion, niveles, economia, utilidades, juegos, nsfw, hitster,
+  gaming, voz, tts, proteccion, niveles, economia, utilidades, juegos, nsfw, hitster,
 ];

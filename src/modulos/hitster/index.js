@@ -1,6 +1,6 @@
 import {
   ActionRowBuilder, ButtonBuilder, ButtonStyle, ChannelType, EmbedBuilder, escapeMarkdown, GatewayIntentBits,
-  MessageFlags, PermissionFlagsBits as P, SlashCommandBuilder, StringSelectMenuBuilder,
+  MessageFlags, SlashCommandBuilder, StringSelectMenuBuilder,
 } from 'discord.js';
 import { COLOR } from '../../nucleo/mensajeria.js';
 import { conPartida, crearPartidas, manda } from '../../nucleo/partidas.js';
@@ -12,14 +12,13 @@ import {
   agregar, armarMazo, cabe, lugares, META,
 } from './reglas.js';
 import { almacen as ranking, comando as comandoRanking } from './ranking.js';
-import { voz } from './voz.js';
+import { faltantesVoz as faltantes, voz } from '../../nucleo/voz.js';
 
 const PREMIO = 50;
 // Canciones que hay que estar en un equipo para que cuente la partida: evita entrar justo a ganar.
 const MINIMO_CANCIONES = 3;
 const POR_EQUIPO = 10;
 const INACTIVA_MS = 20 * 60_000;
-const NECESARIOS = [[P.ViewChannel, 'Ver canal'], [P.Connect, 'Conectar'], [P.Speak, 'Hablar']];
 
 const partidas = crearPartidas();
 const jugadas = new Set();
@@ -143,10 +142,6 @@ function poner(p, { carta, datos }) {
   p.audio.sonar(datos);
 }
 
-const faltantes = (canal, bot) => {
-  const permisos = canal.permissionsFor(bot);
-  return NECESARIOS.filter(([b]) => !permisos?.has(b)).map(([, n]) => n);
-};
 
 const comando = {
   nivel: 'todos',
@@ -245,12 +240,13 @@ const componentes = {
     const canal = i.guild.channels.cache.get(p.voz);
     const faltan = canal ? faltantes(canal, i.guild.members.me) : ['el canal ya no existe'];
     if (faltan.length) return avisoPrivado(i, `No puedo entrar al canal de voz: ${faltan.join(', ')}.`);
+    if (voz.ocupado()) return avisoPrivado(i, `Estoy leyendo el chat en <#${voz.ocupado().canal}>. Primero usen \`/tts salir\`.`);
 
     p.fase = 'preparando';
     try {
       await actualizar(i, vista(p));
       const [canciones, audio] = await Promise.allSettled([
-        catalogo.canciones(p.elegidos), voz.conectar(canal, { log: ctx.log, alCortarse: () => cerrarSolo(p, 'Me desconectaron del canal de voz.') }),
+        catalogo.canciones(p.elegidos), voz.conectar(canal, { log: ctx.log, quien: 'Hitster', alCortarse: () => cerrarSolo(p, 'Me desconectaron del canal de voz.') }),
       ]);
       if (audio.status === 'fulfilled') p.audio = audio.value;
       if (p.fase === 'fin') return void p.audio?.salir();

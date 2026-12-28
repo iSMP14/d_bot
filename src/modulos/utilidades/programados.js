@@ -4,15 +4,19 @@ import {
 } from 'discord.js';
 import { COLOR, enviarACanal, LIMITE_TEXTO, permisosFaltantes } from '../../nucleo/mensajeria.js';
 import { abrirRespuesta, avisoPrivado } from '../../nucleo/respuestas.js';
-import { leerMomento, marca, unico } from '../../nucleo/util.js';
+import {
+  cadaCuanto, leerMomento, leerRepeticion, marca, siguiente, unico,
+} from '../../nucleo/util.js';
 
 export function almacen(db) {
-  const crear = db.prepare('INSERT INTO programados (canal, autor, texto, cuando) VALUES (?, ?, ?, ?)');
+  const crear = db.prepare('INSERT INTO programados (canal, autor, texto, cuando, cada) VALUES (?, ?, ?, ?, ?)');
   const todos = db.prepare('SELECT * FROM programados ORDER BY cuando LIMIT 25');
   const borrar = db.prepare('DELETE FROM programados WHERE id = ?');
+  const mover = db.prepare('UPDATE programados SET cuando = ? WHERE id = ?');
   const listos = db.prepare('SELECT * FROM programados WHERE cuando <= ? ORDER BY cuando');
   return {
-    crear: (p) => Number(crear.run(p.canal, p.autor, p.texto, p.cuando).lastInsertRowid),
+    crear: (p) => Number(crear.run(p.canal, p.autor, p.texto, p.cuando, p.cada ?? null).lastInsertRowid),
+    mover: (id, cuando) => mover.run(cuando, id),
     todos: () => todos.all(),
     borrar: (id) => borrar.run(id).changes === 1,
     listos: () => listos.all(Date.now()),
@@ -37,6 +41,8 @@ export const programar = {
         new LabelBuilder().setLabel('Cuándo').setDescription('Ejemplos: 2h, 21:00, 25/12 21:00 (hora de Chile)')
           .setTextInputComponent(texto('cuando', TextInputStyle.Short, 30)),
         new LabelBuilder().setLabel('Mensaje').setTextInputComponent(texto('texto', TextInputStyle.Paragraph, LIMITE_TEXTO)),
+        new LabelBuilder().setLabel('Repetir cada').setDescription('Opcional. Ejemplos: 1d (diario), 7d (semanal), 12h')
+          .setTextInputComponent(texto('repetir', TextInputStyle.Short, 20).setRequired(false)),
       ));
     }
     const responder = await abrirRespuesta(i);
@@ -45,7 +51,7 @@ export const programar = {
     const lista = bd.todos();
     if (!lista.length) return responder('No hay mensajes programados.');
     return responder({ embeds: [new EmbedBuilder().setColor(COLOR).setTitle('Mensajes programados')
-      .setDescription(lista.map((p) => `**${p.id}.** <#${p.canal}> ${marca(p.cuando, 'f')} · ${p.texto.slice(0, 80)}`).join('\n').slice(0, 4096))] });
+      .setDescription(lista.map((p) => `**${p.id}.** <#${p.canal}> ${marca(p.cuando, 'f')}${p.cada ? ` 🔁 ${cadaCuanto(p.cada)}` : ''} · ${p.texto.slice(0, 80)}`).join('\n').slice(0, 4096))] });
   },
 };
 
@@ -57,26 +63,31 @@ export const recibirProgramado = {
     const contenido = i.fields.getTextInputValue('texto').trim();
     if (!cuando) return responder('No entendí la hora. Usa algo como 2h, 21:00 o 25/12 21:00.');
     if (!contenido) return responder('El mensaje está vacío.');
+    const cada = leerRepeticion(i.fields.getTextInputValue('repetir'));
+    if (Number.isNaN(cada)) return responder('No entendí cada cuánto repetirlo. Usa algo como 1d, 7d o 12h (mínimo 30m).');
     const canal = await i.guild.channels.fetch(i.fields.getSelectedChannels('canal', true).firstKey());
     if (permisosFaltantes(canal, i.member).length) return responder(`No puedes escribir en ${canal}.`);
     const faltan = permisosFaltantes(canal, i.guild.members.me);
     if (faltan.length) return responder(`Me faltan permisos en ${canal}: ${faltan.join(', ')}.`);
-    const id = unico(ctx.db, almacen).crear({ canal: canal.id, autor: i.user.id, texto: contenido, cuando });
-    await responder(`Mensaje ${id} programado para ${canal}, ${marca(cuando)} (${marca(cuando, 'f')}).`);
-    await ctx.bitacora('Mensaje programado', `${i.user} para ${canal}, ${marca(cuando, 'f')}:\n${contenido}`);
+    const id = unico(ctx.db, almacen).crear({ canal: canal.id, autor: i.user.id, texto: contenido, cuando, cada });
+    const repite = cada ? ` y después ${cadaCuanto(cada)}` : '';
+    await responder(`Mensaje ${id} programado para ${canal}, ${marca(cuando)} (${marca(cuando, 'f')})${repite}.`);
+    await ctx.bitacora('Mensaje programado', `${i.user} para ${canal}, ${marca(cuando, 'f')}${repite}:\n${contenido}`);
   },
 };
 
 export async function enviarProgramados(ctx, guild) {
   const bd = unico(ctx.db, almacen);
   for (const p of bd.listos()) {
-    // Se borra antes de enviar: es peor repetir un anuncio que avisar que falló.
-    bd.borrar(p.id);
+    // Se mueve o borra antes de enviar: es peor repetir un anuncio que avisar que falló.
+    if (p.cada) bd.mover(p.id, siguiente(p.cuando, p.cada));
+    else bd.borrar(p.id);
     try {
       await enviarACanal(await guild.channels.fetch(p.canal), { texto: p.texto });
     } catch (err) {
       ctx.log.warn({ err }, 'No se envió un mensaje programado');
-      await ctx.bitacora('No envié un mensaje programado', `Era de <@${p.autor}> para <#${p.canal}>:\n${p.texto}`);
+      const sigue = p.cada ? ` Lo intento de nuevo ${cadaCuanto(p.cada)}; cancélalo con \`/programar cancelar numero:${p.id}\` si ya no va.` : '';
+      await ctx.bitacora('No envié un mensaje programado', `Era de <@${p.autor}> para <#${p.canal}>.${sigue}\n${p.texto}`);
     }
   }
 }
