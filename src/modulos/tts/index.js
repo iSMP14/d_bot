@@ -4,6 +4,7 @@ import { StreamType } from '@discordjs/voice';
 import { tieneNivel } from '../../nucleo/permisos.js';
 import { abrirRespuesta, avisoPrivado } from '../../nucleo/respuestas.js';
 import { faltantesVoz, voz } from '../../nucleo/voz.js';
+import { decirComo } from './diccionario.js';
 
 // Google acepta hasta 200 caracteres por audio; más largo se corta en trozos.
 const TROZO = 200;
@@ -56,7 +57,7 @@ export function limpiar(m) {
     .replace(/ii/gi, 'i')
     .replace(/\s+/g, ' ')
     .trim();
-  if (texto) return texto.length > MAXIMO ? `${texto.slice(0, MAXIMO)}, etcétera` : texto;
+  if (texto) return decirComo(texto.length > MAXIMO ? `${texto.slice(0, MAXIMO)}, etcétera` : texto);
   return m.attachments?.size || m.stickers?.size ? 'mandó un archivo' : '';
 }
 

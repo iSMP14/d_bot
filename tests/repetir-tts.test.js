@@ -65,6 +65,8 @@ test('el TTS lee sin enlaces ni emojis y corta lo largo', () => {
   assert.equal(limpiar(m('', { attachments: { size: 1 } })), 'mandó un archivo');
   assert.equal(limpiar(m('')), '');
   assert.equal(limpiar(m('papiii papii holaaaa jajaja acción leer')), 'papi papi hola jajaja acción leer');
+  assert.equal(limpiar(m('wn q onda xq no vienes xD JSJSJS jajajajaja')), 'weón que onda porque no vienes equis de jajaja jajaja');
+  assert.equal(limpiar(m('Ja, la casa de Quique tmb')), 'Ja, la casa de Quique también');
   const partes = trozos('palabra '.repeat(60).trim());
   assert.ok(partes.length === 3 && partes.every((p) => p.length <= 200));
   assert.equal(partes.join(' '), 'palabra '.repeat(60).trim());
