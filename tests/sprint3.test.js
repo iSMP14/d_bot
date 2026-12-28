@@ -86,6 +86,21 @@ test('sugerencias: un voto por persona y responde solo el staff', async () => {
   assert.match((await b(ana, 'favor'))[0].content, /ya se respondió/);
 });
 
+test('confesiones: anónimas en su canal, con autor en registros y una cada 10 minutos', async () => {
+  const e = crearEscena();
+  const ana = e.miembro('ana');
+  assert.match(JSON.stringify(await e.comando(ana, 'confesar')), /staff puede ver/);
+  assert.match((await e.modal(ana, 'participacion:confesion', { texto: 'hola' }))[0].content, /no están disponibles/);
+  const c = e.canal('conf');
+  e.ajustes.guardarCanal('confesiones', 'conf');
+  assert.match((await e.modal(ana, 'participacion:confesion', { texto: 'rompí la tele' }))[0].content, /enviada/);
+  assert.equal(tarjeta(c.enviados[0]).description, 'rompí la tele');
+  assert.doesNotMatch(JSON.stringify([tarjeta(c.enviados[0]), c.enviados[0].content ?? '']), /ana/);
+  assert.match(e.bitacora.at(-1)[1], /<@ana>/);
+  assert.match((await e.modal(ana, 'participacion:confesion', { texto: 'otra' }))[0].content, /Espera 10 min/);
+  assert.equal(c.enviados.length, 1);
+});
+
 test('tickets: uno por persona, privado, y lo cierra quien corresponde', async () => {
   const e = crearEscena();
   const ana = e.miembro('1'); const otro = e.miembro('2');

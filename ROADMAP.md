@@ -53,6 +53,7 @@ Un sprint está terminado cuando:
 - [x] Bienvenida con foto de perfil y rol automático
 - [x] Roles por botones
 - [x] Encuestas, sorteos y sugerencias
+- [x] `/confesar` en un canal de confesiones
 - [x] Tickets, en hilos privados
 - [x] Cumpleaños y destacados
 - [ ] Tarjeta de bienvenida diseñada (revisar antes que la librería de imágenes funcione en el servidor, que no tiene AVX2)
@@ -126,7 +127,7 @@ Un solo juego que mezcla tres modos y va rotando por turnos.
 **Hay que hacer en Discord:**
 - [ ] Activar **Message Content Intent** en el Developer Portal, antes de desplegar el TTS, o el bot no parte
 - [x] Dar al rol Kuromi Bot estos permisos: crear encuestas, crear hilos privados, enviar mensajes en hilos, gestionar hilos, conectar, hablar, gestionar canales, mover miembros y gestionar servidor
-- [ ] Elegir con `/config canal`: bienvenida, sugerencias, cumpleaños, destacados, crear sala de voz y subidas de nivel. Lo que no tenga canal no publica nada
+- [ ] Elegir con `/config canal`: bienvenida, sugerencias, confesiones, cumpleaños, destacados, crear sala de voz y subidas de nivel. Lo que no tenga canal no publica nada
 - [x] Crear un canal con restricción de edad para `/nsfw` +18 (`#nsfw-18`)
 
 **Hay que probar en `#kuromi-test`:**

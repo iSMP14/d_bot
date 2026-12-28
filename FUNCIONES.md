@@ -31,6 +31,7 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 - [x] Bienvenida con foto de perfil y rol automático
 - [x] Roles por botones
 - [x] Tickets, sugerencias, encuestas y sorteos
+- [x] `/confesar`: confesiones anónimas en un canal propio, con el autor en los registros
 - [x] Cumpleaños y destacados
 - [ ] Tarjeta de bienvenida diseñada (imagen generada)
 

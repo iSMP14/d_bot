@@ -23,7 +23,7 @@
 | **Moderación** | Advertencias con historial, timeout, kick, ban y limpieza de mensajes |
 | **Protección** | Filtros automáticos, registro de entradas y salidas, y aviso de raid |
 | **Comunidad** | Bienvenida, rol de entrada y roles por botones |
-| **Participación** | Encuestas, sorteos y sugerencias |
+| **Participación** | Encuestas, sorteos, sugerencias y confesiones anónimas |
 | **Tickets** | Hilos privados para pedir ayuda al staff |
 | **Cumpleaños y destacados** | Saludo a las 9:00 y mensajes que juntan 3 ⭐ |
 | **Gaming y salas de voz** | Buscar gente, equipos, torneos y canales de voz que se crean solos |
@@ -58,6 +58,7 @@ Lo que está listo y lo que falta: [FUNCIONES.md](FUNCIONES.md) y [ROADMAP.md](R
 | `/saldo` `/diario` `/pagar` `/ricos` | Monedas de juego |
 | `/tienda` `/apostar` `/duelo` | En qué gastarlas |
 | `/encuesta` `/sugerir` `/cumple` | Participación |
+| `/confesar` | Confesión anónima en el canal de confesiones, una cada 10 minutos. El staff ve el autor en los registros |
 | `/recordar` | Te escribe por mensaje directo a la hora que elijas, una vez o cada tanto (`repetir: 1d`) |
 | `/tts entrar` `/tts salir` | Lee en voz lo que escriben quienes están en la llamada. Si escribes en el chat del canal de voz donde estás, entra sola sin comando |
 | `/clima` `/indicadores` `/minecraft` | Consultas rápidas |
