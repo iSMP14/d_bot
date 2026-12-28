@@ -101,7 +101,7 @@ Lo que está listo y lo que falta: [FUNCIONES.md](FUNCIONES.md) y [ROADMAP.md](R
 
 ### 2. Correrlo en tu PC
 
-Necesitas Node 22.13 o superior, y [ffmpeg](https://ffmpeg.org) en el PATH para el TTS (`winget install Gyan.FFmpeg`).
+Necesitas Node 22.13 o superior, y para el TTS: [ffmpeg](https://ffmpeg.org) en el PATH (`winget install Gyan.FFmpeg`) y `pip install edge-tts` (la voz de Salomé).
 
 ```bash
 npm install
@@ -122,6 +122,7 @@ La primera vez, el log muestra un link para invitarlo. Ábrelo con una cuenta qu
 | `GUILD_ID` | Sí | Servidor donde funciona |
 | `MINECRAFT_HOST` | No | Servidores para `/minecraft`, separados por comas. Ejemplo: `Survival=mc.ejemplo.cl, Create=mc.ejemplo.cl:25566` |
 | `HITSTER_URL` | No | Hitster de donde salen los mazos y los clips |
+| `TTS_PYTHON` | No | Python que corre edge-tts. Por defecto `python3` (`python` en Windows) |
 | `LOG_LEVEL` | No | Detalle de los logs; `info` si no se define |
 | `DATA_DIR` | No | Carpeta de la base de datos; `./data` si no se define |
 
@@ -180,7 +181,8 @@ No necesita dominio, puertos ni Cloudflare: el bot se conecta hacia Discord. Los
 | Qué pasa | Qué revisar |
 |---|---|
 | El bot no parte y el log habla de un intent | Activa **Server Members Intent** y **Message Content Intent** en el Developer Portal |
-| El TTS entra pero no se escucha | Falta ffmpeg (en Docker viene incluido) o Google no respondió: revisa los logs |
+| El TTS entra pero no se escucha | Falta ffmpeg (en Docker viene incluido) o no respondió ninguna voz: revisa los logs |
+| El TTS habla con la voz de Google y no la de Salomé | Microsoft cambió algo: vuelve a desplegar para traer la última versión de edge-tts |
 | "Me faltan permisos en #canal" | Dale esos permisos al rol del bot, y revisa que el canal no los niegue |
 | "Está igual o más arriba que mi rol" | Sube el rol del bot en la lista de roles |
 | "La aplicación no respondió" | El aviso de Discord llegó tarde. Repite el comando y compara `llegada` y `ping` en los logs |

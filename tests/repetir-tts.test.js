@@ -4,7 +4,7 @@ import { Collection } from 'discord.js';
 import { crearEscena } from './escena.js';
 import { enviarRecordatorios } from '../src/modulos/utilidades/recordatorios.js';
 import { enviarProgramados } from '../src/modulos/utilidades/programados.js';
-import tts, { alEscribir, google, limpiar, trozos, vigilar } from '../src/modulos/tts/index.js';
+import tts, { alEscribir, limpiar, trozos, vigilar, voces } from '../src/modulos/tts/index.js';
 import { voz } from '../src/nucleo/voz.js';
 import { chileAMs, leerRepeticion, siguiente } from '../src/nucleo/util.js';
 
@@ -78,7 +78,7 @@ test('/tts entra, lee solo a quienes están en la llamada y sale', async (t) => 
   const dicho = [];
   let salio = 0;
   t.mock.method(voz, 'conectar', async () => ({ sonar: async () => {}, salir: () => { salio++; } }));
-  t.mock.method(google, 'decir', async (x) => { dicho.push(x); return Buffer.alloc(1); });
+  t.mock.method(voces, 'edge', async (x) => { dicho.push(x); return Buffer.alloc(1); });
   t.after(() => tts.cerrar());
 
   assert.match(texto(await e.comando(b, 'tts entrar')), /entra a un canal de voz/);
@@ -114,7 +114,7 @@ test('el TTS entra solo al escribir en el chat de la llamada donde estás', asyn
   let ocupada = null;
   t.mock.method(voz, 'conectar', async (c) => { entradas++; ocupada = { canal: c.id }; return { sonar: async () => {}, salir() { ocupada = null; } }; });
   t.mock.method(voz, 'ocupado', () => ocupada);
-  t.mock.method(google, 'decir', async (x) => { dicho.push(x); return Buffer.alloc(1); });
+  t.mock.method(voces, 'edge', async (x) => { dicho.push(x); return Buffer.alloc(1); });
   t.after(() => tts.cerrar());
   const escribir = (quien, canal, contenido) => alEscribir(e.ctx, {
     author: quien.user, member: quien, channel: canal, channelId: canal.id, guild: e.guild, cleanContent: contenido,
@@ -131,4 +131,18 @@ test('el TTS entra solo al escribir en el chat de la llamada donde estás', asyn
   assert.equal(otra.enviados.length, 1);
   assert.match(otra.enviados[0].content, /otra llamada \(<#sala>\)/);
   assert.deepEqual(dicho, ['n1 dice: hola', 'sigo']);
+});
+
+test('si falla Salomé, habla la voz de Google en trozos', async (t) => {
+  const avisos = [];
+  t.mock.method(voces, 'edge', async () => { throw new Error('403'); });
+  t.mock.method(voces, 'google', async (x) => Buffer.from(x));
+  const audios = await voces.decir('hola '.repeat(60).trim(), { warn: (x) => avisos.push(x) });
+  assert.equal(audios.length, 2);
+  assert.equal(avisos.length, 1);
+});
+
+test('Salomé de verdad, si está instalada (TTS_REAL=1)', { skip: !process.env.TTS_REAL }, async () => {
+  const audio = await voces.edge('-h prueba');
+  assert.ok(audio.length > 1000);
 });

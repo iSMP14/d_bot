@@ -1,8 +1,10 @@
 FROM node:24-slim
 ENV NODE_ENV=production DATA_DIR=/app/data
 WORKDIR /app
-# ffmpeg convierte a Opus la voz del TTS.
-RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
+# TTS: edge-tts da la voz de Salomé y ffmpeg la convierte a Opus. edge-tts va sin versión fija para que cada
+# despliegue traiga la última: Microsoft cambia seguido lo que exige.
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg python3-pip \
+  && pip3 install --no-cache-dir --break-system-packages edge-tts && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY src ./src

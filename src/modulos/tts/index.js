@@ -1,3 +1,4 @@
+import { execFile } from 'node:child_process';
 import { ChannelType, Events, GatewayIntentBits, SlashCommandBuilder } from 'discord.js';
 import { StreamType } from '@discordjs/voice';
 import { tieneNivel } from '../../nucleo/permisos.js';
@@ -10,13 +11,36 @@ const MAXIMO = 400;
 const EN_COLA = 10;
 const AVISO_MS = 10 * 60_000;
 
-// ponytail: la voz gratis de Google Translate (la misma de TTS Bot), sin clave. Si deja de andar, cambiar a Google Cloud TTS.
-export const google = {
-  async decir(texto) {
+const VOZ = 'es-CO-SalomeNeural';
+const PYTHON = process.env.TTS_PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+
+// ponytail: las dos voces son gratis y no oficiales. Salomé (colombiana) es la de Microsoft Edge, vía la librería
+// edge-tts, que mantiene al día el token que exige Microsoft; si se rompe, actualizarla (o pasar a Azure con clave).
+export const voces = {
+  edge: (texto) => new Promise((listo, fallo) => {
+    // --text= evita que un mensaje que parte con "-" se lea como opción.
+    execFile(PYTHON, ['-m', 'edge_tts', '--voice', VOZ, `--text=${texto}`], { encoding: 'buffer', timeout: 20_000, maxBuffer: 5e6 }, (err, audio) => {
+      if (err || !audio.length) return fallo(err ?? new Error('edge-tts no devolvió audio'));
+      return listo(audio);
+    });
+  }),
+  // La voz de Google Translate, la misma de TTS Bot. Queda de respaldo.
+  async google(texto) {
     const url = `https://translate.google.com.mx/translate_tts?ie=UTF-8&client=tw-ob&tl=es&q=${encodeURIComponent(texto)}`;
     const r = await fetch(url, { signal: AbortSignal.timeout(10_000) });
     if (!r.ok) throw new Error(`Google TTS respondió ${r.status}`);
     return Buffer.from(await r.arrayBuffer());
+  },
+  /** Los audios (MP3) de un texto: Salomé, o Google en trozos si ella falla. */
+  async decir(texto, log) {
+    try {
+      return [await voces.edge(texto)];
+    } catch (err) {
+      log.warn({ err }, 'Falló la voz de Salomé; uso la de Google');
+    }
+    const audios = [];
+    for (const parte of trozos(texto)) audios.push(await voces.google(parte));
+    return audios;
   },
 };
 
@@ -62,7 +86,7 @@ async function hablar(s, ctx) {
   try {
     while (s.cola.length && sesion === s) {
       try {
-        for (const parte of trozos(s.cola.shift())) await s.audio.sonar(await google.decir(parte), StreamType.Arbitrary);
+        for (const audio of await voces.decir(s.cola.shift(), ctx.log)) await s.audio.sonar(audio, StreamType.Arbitrary);
       } catch (err) {
         ctx.log.warn({ err }, 'No pude leer un mensaje en voz');
       }

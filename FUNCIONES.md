@@ -50,7 +50,7 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 
 ## 7. Voz y música
 - [x] Salas de voz temporales
-- [x] TTS: lee el chat en voz a quienes están en la llamada (`/tts`)
+- [x] TTS: lee el chat en voz a quienes están en la llamada (`/tts`), con la voz colombiana de Salomé
 - [ ] Soundboard
 - [ ] Música con cola (por definir si va acá o en un bot aparte)
 
