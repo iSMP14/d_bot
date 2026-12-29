@@ -5,6 +5,9 @@ services:
     init: true
     # Solo necesita salida a internet: usa la red que Docker ya trae y no crea otra.
     network_mode: bridge
+    # El DNS del router falla por ratos y dejaba al bot sin Discord: si uno no responde en 2 s, prueba el siguiente.
+    dns: [1.1.1.1, 8.8.8.8, 192.168.100.1]
+    dns_opt: ["timeout:2", "attempts:2"]
     environment:
       DISCORD_TOKEN: ${DISCORD_TOKEN:?Falta DISCORD_TOKEN}
       GUILD_ID: ${GUILD_ID:?Falta GUILD_ID}
