@@ -103,8 +103,12 @@ Un sprint está terminado cuando:
 - ~~Eventos, soundboard y adivina la canción~~: descartados el 28-12-2026. Discord ya tiene eventos y soundboard, y Hitster cubre lo otro
 - Memes y roast: pasan al sprint 9, con IA
 - [ ] Traductor: el servidor ya tiene uno, ver si vale la pena
+- [x] Música: `/play` y los demás comandos de Rythm, según su documentación
+- ~~Jams de Spotify~~: descartados el 29-12-2026. Su API no permite crearlos y las otras vías arriesgan las cuentas
 
-**Por decidir:** si la música va en este bot o sigue en Juakoo Music.
+**Decisión:** la música va en este bot y sale de YouTube con `yt-dlp`, sin ninguna cuenta. No es una vía oficial y puede fallar cuando YouTube cambie algo.
+
+**Por decidir:** qué pasa con Juakoo Music.
 
 ### `/nsfw`
 Un solo juego que mezcla tres modos y va rotando por turnos.
@@ -134,6 +138,7 @@ Un solo juego que mezcla tres modos y va rotando por turnos.
 - [ ] Un comando de cada módulo, con dos personas en los que lo necesitan
 - [ ] `/hitster` completo: que el audio se escuche bien y que el bot salga al terminar
 - [ ] `/tts`: que se escuche, que lea solo a quienes están en la llamada y que salga cuando queda vacío
+- [ ] `/play`: que `yt-dlp` funcione desde el servidor, cuánto demora la primera canción, que se escuche sin cortes, y el panel, `/seek`, `/volume` y `/effects` mientras suena
 - [ ] Las salas de voz y un filtro de `/automod`, que dependen de Discord y no se pueden simular bien
 
 ## Sprint 9: IA

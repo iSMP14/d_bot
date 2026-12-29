@@ -61,6 +61,7 @@ Lo que está listo y lo que falta: [FUNCIONES.md](FUNCIONES.md) y [ROADMAP.md](R
 | `/confesar` | Confesión anónima en el canal de confesiones, una cada 10 minutos. El staff ve el autor en los registros |
 | `/recordar` | Te escribe por mensaje directo a la hora que elijas, una vez o cada tanto (`repetir: 1d`) |
 | `/tts entrar` `/tts salir` | Lee en voz lo que escriben quienes están en la llamada. Si escribes en el chat del canal de voz donde estás, entra sola sin comando |
+| `/play` `/queue` `/skip` y más | Música en tu canal de voz, hasta 15 minutos por canción. Ver [Música](#música) |
 | `/clima` `/indicadores` `/minecraft` | Consultas rápidas |
 | `/ayuda` `/ping` | Ayuda y estado del bot |
 
@@ -88,6 +89,25 @@ Lo que está listo y lo que falta: [FUNCIONES.md](FUNCIONES.md) y [ROADMAP.md](R
 
 > [!NOTE]
 > **Administración** es quien tenga "Gestionar servidor". **Staff** es el rol que se elige con `/config rol`.
+
+### Música
+Los comandos son los de [Rythm](https://docs.rythm.fm/commands). Acepta nombres y links de YouTube (videos y playlists, hasta 50 canciones), y canciones de SoundCloud y Spotify. Las de Spotify se buscan en YouTube.
+
+| Comando | Qué hace |
+|---|---|
+| `/play` `/playtop` `/playskip` | Suma una canción al final de la cola, al principio, o la pone ahora mismo |
+| `/search` | 5 resultados para elegir |
+| `/control` `/nowplaying` | Lo que suena, con y sin botones |
+| `/queue` `/move` `/remove` `/shuffle` | Ver y ordenar la cola |
+| `/clear` `/removedupes` `/leavecleanup` | Saca todo, las repetidas o las de quienes ya se fueron |
+| `/skip` `/forceskip` `/skipto` | Con votación de la mitad del canal, sin votación o hasta un puesto |
+| `/pause` `/resume` `/seek` `/forward` `/rewind` `/replay` | Moverse en la canción |
+| `/loop` `/queueloop` `/autoplay` | Repite la canción, la cola, o sigue con canciones parecidas |
+| `/volume` `/effects` | De 1 a 200, y graves, tono y velocidad |
+| `/like` `/liked` `/history` | Lo que te gusta y lo que ha sonado |
+| `/join` `/disconnect` | Entrar y salir del canal |
+
+**Rol DJ:** se elige con `/config rol`. Mientras no haya uno, todos los del canal controlan la música. Con uno, solo el rol DJ, el staff o quien escuche a solas puede hacer más que poner canciones, buscar, ver listas y votar para saltar.
 
 ## Ponerlo a andar
 
@@ -185,6 +205,7 @@ No necesita dominio, puertos ni Cloudflare: el bot se conecta hacia Discord. Los
 | El bot no parte y el log habla de un intent | Activa **Server Members Intent** y **Message Content Intent** en el Developer Portal |
 | El TTS entra pero no se escucha | Falta ffmpeg (en Docker viene incluido) o no respondió ninguna voz: revisa los logs |
 | El TTS habla con la voz de Google y no la de Salomé | Microsoft cambió algo: vuelve a desplegar para traer la última versión de edge-tts |
+| "No pude buscar la canción" o "No pude poner" | YouTube cambió algo: despliega de nuevo sin caché para traer la última versión de `yt-dlp` |
 | "Me faltan permisos en #canal" | Dale esos permisos al rol del bot, y revisa que el canal no los niegue |
 | "Está igual o más arriba que mi rol" | Sube el rol del bot en la lista de roles |
 | "La aplicación no respondió" | El aviso de Discord llegó tarde. Repite el comando y compara `llegada` y `ping` en los logs |

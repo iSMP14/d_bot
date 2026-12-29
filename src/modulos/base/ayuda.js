@@ -8,10 +8,12 @@ export default {
   async ejecutar(i, { registro, ajustes }) {
     const embed = new EmbedBuilder().setColor(COLOR).setTitle('Comandos disponibles');
     for (const modulo of registro.activos()) {
-      const lineas = (modulo.comandos ?? [])
-        .filter((c) => tieneNivel(i, c.nivel, ajustes))
-        .map((c) => `\`/${c.datos.name}\` ${c.datos.description}`);
-      if (lineas.length) embed.addFields({ name: modulo.nombre, value: lineas.join('\n').slice(0, 1024) });
+      const suyos = (modulo.comandos ?? []).filter((c) => tieneNivel(i, c.nivel, ajustes));
+      if (!suyos.length) continue;
+      const detalle = suyos.map((c) => `\`/${c.datos.name}\` ${c.datos.description}`).join('\n');
+      // Discord permite 1024 letras por módulo: si no caben las descripciones, van solo los nombres.
+      const value = detalle.length <= 1024 ? detalle : suyos.map((c) => `\`/${c.datos.name}\``).join(' ');
+      embed.addFields({ name: modulo.nombre, value });
     }
     await i.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
   },

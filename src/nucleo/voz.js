@@ -12,12 +12,12 @@ export const faltantesVoz = (canal, bot) => {
   return NECESARIOS.filter(([b]) => !permisos?.has(b)).map(([, n]) => n);
 };
 
-// Un bot solo puede estar en un canal de voz por servidor: Hitster y el TTS se turnan.
+// Un bot solo puede estar en un canal de voz por servidor: Hitster, el TTS y la música se turnan.
 let ocupado = null;
 
 /**
- * Entra al canal y devuelve { sonar(buffer, tipo), salir() }. sonar termina cuando acaba el audio.
- * Por defecto el audio ya viene en Opus y se manda tal cual; con StreamType.Arbitrary lo convierte ffmpeg.
+ * Entra al canal y devuelve { sonar(audio, tipo), pausar(), seguir(), transcurrido(), parar(), salir() }. sonar termina cuando acaba el audio.
+ * audio es un Buffer o un flujo. Por defecto ya viene en Opus y se manda tal cual; con StreamType.Arbitrary lo convierte ffmpeg.
  */
 async function conectar(canal, { log, alCortarse, quien }) {
   if (ocupado) throw new Error(`La voz está ocupada con ${ocupado.quien}`);
@@ -34,6 +34,7 @@ async function conectar(canal, { log, alCortarse, quien }) {
     reproductor.stop(true);
     if (conexion.state.status !== Estado.Destroyed) conexion.destroy();
   };
+  let recurso = null;
   const reproductor = createAudioPlayer();
   reproductor.on('error', (err) => log.warn({ err, quien }, 'Falló un audio'));
   conexion.on('error', (err) => log.warn({ err }, 'Falló la conexión de voz'));
@@ -63,10 +64,21 @@ async function conectar(canal, { log, alCortarse, quien }) {
   conexion.subscribe(reproductor);
   return {
     sonar: (datos, inputType = StreamType.OggOpus) => new Promise((listo) => {
-      if (saliendo) return listo();
+      const flujo = datos instanceof Readable ? datos : Readable.from([datos]);
+      if (saliendo) {
+        flujo.destroy();
+        return listo();
+      }
       reproductor.once(AudioPlayerStatus.Idle, listo);
-      reproductor.play(createAudioResource(Readable.from([datos]), { inputType }));
+      recurso = createAudioResource(flujo, { inputType });
+      reproductor.play(recurso);
     }),
+    pausar: () => reproductor.pause(),
+    seguir: () => reproductor.unpause(),
+    /** Milisegundos que se han escuchado del último audio, sin contar las pausas. */
+    transcurrido: () => recurso?.playbackDuration ?? 0,
+    /** Corta el audio que suena; su sonar termina de inmediato. */
+    parar: () => reproductor.stop(true),
     salir,
   };
 }

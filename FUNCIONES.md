@@ -53,7 +53,8 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 - [x] Salas de voz temporales
 - [x] TTS: lee el chat en voz a quienes están en la llamada (`/tts`), con la voz colombiana de Salomé
 - ~~Soundboard~~: descartado, Discord ya tiene uno
-- [ ] Música con cola (por definir si va acá o en un bot aparte)
+- [x] Música (`/play` y los demás comandos de Rythm): música de YouTube, SoundCloud y Spotify, con cola, panel con botones, votación, rol DJ, efectos, favoritas e historial
+- ~~Jams de Spotify~~: descartado, su API no los permite y las otras vías arriesgan las cuentas
 
 ## 8. Diversión
 - [x] Trivia, ahorcado, gato e impostor

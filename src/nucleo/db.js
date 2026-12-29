@@ -85,6 +85,15 @@ const MIGRACIONES = [
   // cada: minutos entre repeticiones; NULL es una sola vez.
   `ALTER TABLE recordatorios ADD COLUMN cada INTEGER;
    ALTER TABLE programados ADD COLUMN cada INTEGER;`,
+  `CREATE TABLE musica_favoritas (
+     usuario TEXT NOT NULL, url TEXT NOT NULL, titulo TEXT NOT NULL, segundos INTEGER NOT NULL, creada INTEGER NOT NULL,
+     PRIMARY KEY (usuario, url)
+   ) STRICT, WITHOUT ROWID;
+   CREATE TABLE musica_historial (
+     id INTEGER PRIMARY KEY, usuario TEXT NOT NULL, url TEXT NOT NULL, titulo TEXT NOT NULL,
+     segundos INTEGER NOT NULL, creada INTEGER NOT NULL
+   ) STRICT;
+   CREATE INDEX musica_historial_usuario ON musica_historial (usuario, id);`,
 ];
 
 export function abrirDb(dir) {
