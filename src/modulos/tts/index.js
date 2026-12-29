@@ -5,6 +5,7 @@ import { tieneNivel } from '../../nucleo/permisos.js';
 import { abrirRespuesta, avisoPrivado } from '../../nucleo/respuestas.js';
 import { faltantesVoz, voz } from '../../nucleo/voz.js';
 import { decirComo } from './diccionario.js';
+import { TONOS, tonoDe } from './tono.js';
 
 // Google acepta hasta 200 caracteres por audio; más largo se corta en trozos.
 const TROZO = 200;
@@ -18,9 +19,9 @@ const PYTHON = process.env.TTS_PYTHON ?? (process.platform === 'win32' ? 'python
 // ponytail: las dos voces son gratis y no oficiales. Salomé (colombiana) es la de Microsoft Edge, vía la librería
 // edge-tts, que mantiene al día el token que exige Microsoft; si se rompe, actualizarla (o pasar a Azure con clave).
 export const voces = {
-  edge: (texto) => new Promise((listo, fallo) => {
+  edge: (texto, tono) => new Promise((listo, fallo) => {
     // --text= evita que un mensaje que parte con "-" se lea como opción.
-    execFile(PYTHON, ['-m', 'edge_tts', '--voice', VOZ, `--text=${texto}`], { encoding: 'buffer', timeout: 20_000, maxBuffer: 5e6 }, (err, audio) => {
+    execFile(PYTHON, ['-m', 'edge_tts', '--voice', VOZ, ...(TONOS[tono] ?? []), `--text=${texto}`], { encoding: 'buffer', timeout: 20_000, maxBuffer: 5e6 }, (err, audio) => {
       if (err || !audio.length) return fallo(err ?? new Error('edge-tts no devolvió audio'));
       return listo(audio);
     });
@@ -32,10 +33,10 @@ export const voces = {
     if (!r.ok) throw new Error(`Google TTS respondió ${r.status}`);
     return Buffer.from(await r.arrayBuffer());
   },
-  /** Los audios (MP3) de un texto: Salomé, o Google en trozos si ella falla. */
-  async decir(texto, log) {
+  /** Los audios (MP3) de un texto: Salomé con su tono, o Google en trozos (y sin tono) si ella falla. */
+  async decir({ texto, tono }, log) {
     try {
-      return [await voces.edge(texto)];
+      return [await voces.edge(texto, tono)];
     } catch (err) {
       log.warn({ err }, 'Falló la voz de Salomé; uso la de Google');
     }
@@ -145,7 +146,7 @@ export async function alEscribir(ctx, m) {
   if (!s || !s.textos.has(m.channelId) || enLlamada !== s.voz) return;
   const texto = limpiar(m);
   if (!texto || s.cola.length >= EN_COLA) return;
-  s.cola.push(s.ultimo === m.author.id ? texto : `${m.member.displayName} dice: ${texto}`);
+  s.cola.push({ texto: s.ultimo === m.author.id ? texto : `${m.member.displayName} dice: ${texto}`, tono: tonoDe(m.cleanContent) });
   s.ultimo = m.author.id;
   return hablar(s, ctx);
 }

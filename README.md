@@ -60,7 +60,7 @@ Lo que está listo y lo que falta: [FUNCIONES.md](FUNCIONES.md) y [ROADMAP.md](R
 | `/encuesta` `/sugerir` `/cumple` | Participación |
 | `/confesar` | Confesión anónima en el canal de confesiones, una cada 10 minutos. El staff ve el autor en los registros |
 | `/recordar` | Te escribe por mensaje directo a la hora que elijas, una vez o cada tanto (`repetir: 1d`) |
-| `/tts entrar` `/tts salir` | Lee en voz lo que escriben quienes están en la llamada. Si escribes en el chat del canal de voz donde estás, entra sola sin comando |
+| `/tts entrar` `/tts salir` | Lee en voz lo que escriben quienes están en la llamada. Si escribes en el chat del canal de voz donde estás, entra sola sin comando. La voz cambia con las risas, la pena (`:(`, 😢) y los gritos (mayúsculas, `!!`) |
 | `/play` `/queue` `/skip` y más | Música en tu canal de voz, hasta 15 minutos por canción. Ver [Música](#música) |
 | `/clima` `/indicadores` `/minecraft` | Consultas rápidas |
 | `/ayuda` `/ping` | Ayuda y estado del bot |

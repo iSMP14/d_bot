@@ -20,7 +20,7 @@ export const DICCIONARIO = {
 };
 
 // "jajaja", "jsjsjs", "jajsjajs", "JAJAJ": todas se leen como una risa corta.
-const RISA = /^(?:j+[aeiou]+|j+s+|s+j+)+j*$/i;
+export const RISA = /^(?:j+[aeiou]+|j+s+|s+j+)+j*$/i;
 
 /** Cambia las palabras del chat por como se dicen. */
 export function decirComo(texto) {

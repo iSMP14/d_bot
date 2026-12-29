@@ -52,6 +52,7 @@ Cada módulo se puede activar o desactivar con `/config ver`, salvo Base.
 ## 7. Voz y música
 - [x] Salas de voz temporales
 - [x] TTS: lee el chat en voz a quienes están en la llamada (`/tts`), con la voz colombiana de Salomé
+- [x] TTS con ánimo: la voz cambia si el mensaje trae risa, pena o gritos
 - ~~Soundboard~~: descartado, Discord ya tiene uno
 - [x] Música (`/play` y los demás comandos de Rythm): música de YouTube, SoundCloud y Spotify, con cola, panel con botones, votación, rol DJ, efectos, favoritas e historial
 - ~~Jams de Spotify~~: descartado, su API no los permite y las otras vías arriesgan las cuentas

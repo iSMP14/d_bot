@@ -92,6 +92,7 @@ Un sprint está terminado cuando:
 - [x] `/recordar`
 - [x] Recordatorios y mensajes programados que se repiten
 - [x] `/tts`: lee el chat en voz, en reemplazo de TTS Bot
+- [x] `/tts` con ánimo: cambia la voz con risas, pena y gritos
 - [x] `/clima` e `/indicadores`
 - [x] Trivia, ahorcado, gato e impostor
 - [x] `/nsfw` (detalle abajo)
